@@ -153,45 +153,59 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 </section>
 
 <style>
+#site{position:relative}
 .nets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}.nets .btn{justify-content:center}
 .nets h3{font-size:26px}.figs3{display:flex;flex-wrap:wrap;gap:12px 32px;margin:14px 0 22px}.figs3 b{display:block;font-size:34px;line-height:1.15;font-weight:800}
-.nets ol{list-style:none;margin:6px 0 24px;padding:0}.nets li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:9px 0;align-items:end}.nets li a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--gold)}
-.nets li i{grid-column:1/-1;height:8px;background:light-dark(#cfcfcf,#5a5a5a)}.nets li:first-child i{background:var(--gold)}
+.nets ol{list-style:none;margin:6px 0 24px;padding:0}.nets li{display:grid;grid-template-columns:minmax(0,1fr) 52px 78px;gap:4px 8px;padding:9px 0;align-items:end}.nets li a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--gold)}
+.nets li em,.nets li b,.nets .hd span+span{text-align:right;font-style:normal;font-variant-numeric:tabular-nums}.nets .hd{font-size:14px;color:var(--soft,#666);padding-bottom:0}.nets li a small{display:block;font-size:14px;opacity:.7}
+.nets li a{overflow-wrap:break-word}.nets li i{grid-column:1/-1;height:8px;background:light-dark(#cfcfcf,#5a5a5a)}.nets li:nth-child(2) i{background:var(--gold)}
 .learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}.learn div{border-top:2px solid var(--gold);padding-top:14px}.learn p{margin-top:4px}
-@media(max-width:760px){.nets,.learn{grid-template-columns:1fr}.figs3{gap:12px 24px}.figs3 b{font-size:28px}.nets .btn{display:flex}}
+@media(max-width:760px){.nets,.learn{grid-template-columns:1fr}.figs3{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.figs3 b{font-size:28px}.nets .btn{display:flex}}
 </style>
 <section id="site">
-<h2>Na sítích nás letos viděli 177 tisíckrát</h2>
+<h2>Na sítích nás letos viděli 188 tisíckrát</h2>
 <div class="nets">
 <div><h3>Facebook</h3>
-<div class="figs3"><div><b>116 217</b>zhlédnutí</div><div><b>35</b>příspěvků</div><div><b>580</b>sledujících</div></div>
-<p class="small soft">Nejsledovanější příspěvky</p>
+<div class="figs3"><div><b>116 217</b>zhlédnutí</div><div><b>2 071</b>lajků</div><div><b>35</b>příspěvků</div><div><b>580</b>sledujících</div></div>
+<p class="small soft">Deset nejsledovanějších příspěvků</p>
 <ol>
-<li><a href="https://www.facebook.com/zahumenistreetband/posts/pfbid0f3HMbfpPL7aaiGfNzS17M8ft5CPpW6BxCwYfjHqjs1unrNixMwPAZ9cTUYnjM9hQl" target="_blank" rel="noopener">Nový člen hudební rodiny</a><b>17 278</b><i style="width:100.0%"></i></li>
-<li><a href="https://www.facebook.com/zahumenistreetband/posts/pfbid0tuPyBuvxv5faaMc8cB2u77gDseVk5z3FbyFt4B4u3adEkrMgu41CBXX5vpswUxbvl" target="_blank" rel="noopener">Vernisáž Ivana Mládka v Praze</a><b>6 976</b><i style="width:40.4%"></i></li>
-<li><a href="https://www.facebook.com/reel/2109920749600896/" target="_blank" rel="noopener">Až nám bude dvakrát tolik, záznam z Lovky</a><b>6 914</b><i style="width:40.0%"></i></li>
-<li><a href="https://www.facebook.com/zahumenistreetband/posts/pfbid02xUgCHMX3XfSMh9f1cSUpCUye4FmZcQCKiWwB8mNEWkCp3RqjLoPeGyQonK1iri4Ql" target="_blank" rel="noopener">Pozvánka na koncert na Lovce</a><b>6 587</b><i style="width:38.1%"></i></li>
-<li><a href="https://www.facebook.com/reel/35967608142855143/" target="_blank" rel="noopener">Jez</a><b>6 343</b><i style="width:36.7%"></i></li>
+<li class="hd"><span>Příspěvek</span><span>Lajky</span><span>Zhlédnutí</span></li>
+<li><a href="https://www.facebook.com/zahumenistreetband/posts/pfbid0f3HMbfpPL7aaiGfNzS17M8ft5CPpW6BxCwYfjHqjs1unrNixMwPAZ9cTUYnjM9hQl" target="_blank" rel="noopener">Nový člen hudební rodiny</a><em>204</em><b>17 278</b><i style="width:100.0%"></i></li>
+<li><a href="https://www.facebook.com/zahumenistreetband/posts/pfbid0tuPyBuvxv5faaMc8cB2u77gDseVk5z3FbyFt4B4u3adEkrMgu41CBXX5vpswUxbvl" target="_blank" rel="noopener">Vernisáž Ivana Mládka v Praze</a><em>196</em><b>6 976</b><i style="width:40.4%"></i></li>
+<li><a href="https://www.facebook.com/reel/2109920749600896/" target="_blank" rel="noopener">Až nám bude dvakrát tolik, záznam z Lovky</a><em>72</em><b>6 914</b><i style="width:40.0%"></i></li>
+<li><a href="https://www.facebook.com/zahumenistreetband/posts/pfbid02xUgCHMX3XfSMh9f1cSUpCUye4FmZcQCKiWwB8mNEWkCp3RqjLoPeGyQonK1iri4Ql" target="_blank" rel="noopener">Pozvánka na koncert na Lovce</a><em>58</em><b>6 587</b><i style="width:38.1%"></i></li>
+<li><a href="https://www.facebook.com/reel/35967608142855143/" target="_blank" rel="noopener">Jez</a><em>148</em><b>6 343</b><i style="width:36.7%"></i></li>
+<li><a href="https://www.facebook.com/reel/967047672764005/" target="_blank" rel="noopener">Letos zase na Lovce</a><em>56</em><b>5 991</b><i style="width:34.7%"></i></li>
+<li><a href="https://www.facebook.com/zahumenistreetband/posts/pfbid02imQehXYD9LHGqP9bVvMeXd5qgpnrHoN3jYdhbAwGML4DfEi848BrRpayDMFLiaaZl" target="_blank" rel="noopener">Poděkování po koncertu na Lovce</a><em>68</em><b>5 961</b><i style="width:34.5%"></i></li>
+<li><a href="https://www.facebook.com/zahumenistreetband/posts/pfbid0c6b2GuAeHkNuG7cR3HTCfea5kuviQDJ7hTXNxmaVzKnTWocscR4idh8kuLJksnk7l" target="_blank" rel="noopener">Ivan Mládek na naší zkoušce</a><em>154</em><b>5 403</b><i style="width:31.3%"></i></li>
+<li><a href="https://www.facebook.com/reel/1577814493716130/" target="_blank" rel="noopener">31. července hrajeme doma</a><em>53</em><b>5 351</b><i style="width:31.0%"></i></li>
+<li><a href="https://www.facebook.com/reel/1669920357681216/" target="_blank" rel="noopener">Kolotoč jede, hudba hraje</a><em>67</em><b>5 005</b><i style="width:29.0%"></i></li>
 </ol>
 <a class="btn" href="https://www.facebook.com/zahumenistreetband" target="_blank" rel="noopener">Otevřít Facebook</a></div>
 <div><h3>Instagram</h3>
-<div class="figs3"><div><b>60 817</b>zhlédnutí</div><div><b>28</b>příspěvků</div><div><b>546</b>sledujících</div></div>
-<p class="small soft">Nejsledovanější příspěvky</p>
+<div class="figs3"><div><b>71 524</b>zhlédnutí</div><div><b>2 444</b>lajků</div><div><b>29</b>příspěvků</div><div><b>546</b>sledujících</div></div>
+<p class="small soft">Deset nejsledovanějších příspěvků</p>
 <ol>
-<li><a href="https://www.instagram.com/reel/DYzz7f4IsKT/" target="_blank" rel="noopener">Jez</a><b>14 930</b><i style="width:100.0%"></i></li>
-<li><a href="https://www.instagram.com/reel/DfAX7eDodCb/" target="_blank" rel="noopener">Hlásná Třebaň</a><b>7 039</b><i style="width:47.1%"></i></li>
-<li><a href="https://www.instagram.com/reel/DWstrCoiKP2/" target="_blank" rel="noopener">Praha už volá</a><b>2 331</b><i style="width:15.6%"></i></li>
-<li><a href="https://www.instagram.com/p/DXUbLnZjPUZ/" target="_blank" rel="noopener">Vernisáž Ivana Mládka v Praze</a><b>2 272</b><i style="width:15.2%"></i></li>
-<li><a href="https://www.instagram.com/reel/DYKyj_ZoKQm/" target="_blank" rel="noopener">Kolotoč jede, hudba hraje</a><b>2 246</b><i style="width:15.0%"></i></li>
+<li class="hd"><span>Příspěvek</span><span>Lajky</span><span>Zhlédnutí</span></li>
+<li><a href="https://www.instagram.com/reel/DYzz7f4IsKT/" target="_blank" rel="noopener">Jez</a><em>758</em><b>14 930</b><i style="width:100.0%"></i></li>
+<li><a href="https://www.instagram.com/reel/DeRiLV2iOgI/" target="_blank" rel="noopener">Pozvánka Kristiána Šebka<small>na jeho profilu</small></a><em>196</em><b>10 707</b><i style="width:71.7%"></i></li>
+<li><a href="https://www.instagram.com/reel/DfAX7eDodCb/" target="_blank" rel="noopener">Hlásná Třebaň</a><em>247</em><b>7 039</b><i style="width:47.1%"></i></li>
+<li><a href="https://www.instagram.com/reel/DWstrCoiKP2/" target="_blank" rel="noopener">Praha už volá</a><em>61</em><b>2 331</b><i style="width:15.6%"></i></li>
+<li><a href="https://www.instagram.com/p/DXUbLnZjPUZ/" target="_blank" rel="noopener">Vernisáž Ivana Mládka v Praze</a><em>90</em><b>2 272</b><i style="width:15.2%"></i></li>
+<li><a href="https://www.instagram.com/reel/DYKyj_ZoKQm/" target="_blank" rel="noopener">Kolotoč jede, hudba hraje</a><em>87</em><b>2 246</b><i style="width:15.0%"></i></li>
+<li><a href="https://www.instagram.com/reel/DS-ZyPRCDWX/" target="_blank" rel="noopener">Rok 2025 byl pořádná jízda</a><em>51</em><b>1 983</b><i style="width:13.3%"></i></li>
+<li><a href="https://www.instagram.com/p/DeAQ9eKCrVh/" target="_blank" rel="noopener">Vyrážíme na turné</a><em>16</em><b>1 935</b><i style="width:13.0%"></i></li>
+<li><a href="https://www.instagram.com/p/DfIFaqgj-jF/" target="_blank" rel="noopener">100 koncertů</a><em>53</em><b>1 930</b><i style="width:12.9%"></i></li>
+<li><a href="https://www.instagram.com/reel/DZITcQrIGFp/" target="_blank" rel="noopener">Letos zase na Lovce</a><em>58</em><b>1 905</b><i style="width:12.8%"></i></li>
 </ol>
 <a class="btn" href="https://www.instagram.com/zahumenistreetband/" target="_blank" rel="noopener">Otevřít Instagram</a></div>
 </div>
 <div class="learn">
-<div><h3>Jez přivedl nejvíc lidí</h3><p>Na Instagramu díky němu začalo kapelu sledovat 117 lidí. Všechny ostatní příspěvky jich dohromady přivedly 48.</p></div>
-<div><h3>Hudba ve videu funguje</h3><p>Video má na Instagramu v průměru 2 782 zhlédnutí, i bez Jezu je to 1 973. Fotka má 1 358.</p></div>
+<div><h3>Jez přivedl nejvíc lidí</h3><p>Na Instagramu díky němu začalo kapelu sledovat 117 lidí. Všechny naše ostatní příspěvky jich dohromady přivedly 48.</p></div>
+<div><h3>Hudba ve videu funguje</h3><p>Naše video má na Instagramu v průměru 2 782 zhlédnutí, i bez Jezu je to 1 973. Fotka má 1 358.</p></div>
 <div><h3>V zimě jsme skoro zmizeli</h3><p>Po 1. lednu jsme přidali další příspěvek až 1. dubna. V říjnu jich bylo na Facebooku osm.</p></div>
 </div>
-<p class="small soft">Od 1. ledna do 24. prosince 2026. Pozvánka Kristiána Šebka na jeho Instagramu měla dalších 10 707 zhlédnutí, v součtu není.</p>
+<p class="small soft">Od 1. ledna do 24. prosince 2026. V Instagramu je započítaná i pozvánka Kristiána Šebka z jeho profilu. Lajky na Facebooku jsou všechny reakce dohromady.</p>
 </section>
 
 <style>
