@@ -24,29 +24,37 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 </style></head><body>
 
 <style>
-#uvod{padding:0;gap:0;justify-content:stretch}
+#uvod{padding:0;gap:0;position:relative;display:block;height:100svh;overflow:hidden}
 #uvod>*{max-width:none}
-.top{flex:1;padding:clamp(24px,5vh,60px) max(5vw,16px) 30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:center}
-h1{font-size:clamp(29px,4.9vw,70px)}
-.sign p{font-size:clamp(17px,1.6vw,22px);margin-top:20px}
-.top img{width:clamp(120px,17vw,230px);display:block}
-.ph{display:block;width:100%;height:46svh;object-fit:cover;object-position:50% 30%}
-@media(max-width:640px){.top{grid-template-columns:1fr}.top img{width:104px;grid-row:1}}
+#uvod img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;animation:hero 7s cubic-bezier(.2,.6,.2,1) both}
+@keyframes hero{from{transform:scale(1.09);filter:brightness(.35)}35%{filter:none}to{transform:none}}
+.top{position:relative;z-index:1;padding:clamp(20px,4.2vh,48px) 20px 9vh;background:linear-gradient(#000000e0 30%,#0000);text-align:center}
+.top h1{font-size:clamp(26px,3.5vw,68px)}.top h1::after{margin-inline:auto}
+.top p{font-size:clamp(16px,1.45vw,26px);margin:14px auto 0;max-width:none;font-weight:600}
+@media(max-aspect-ratio:5/4){#uvod{height:auto;min-height:0}#uvod img{position:static;height:auto}.top{background:none;padding:48px 20px 32px}.top h1{font-size:clamp(28px,6vw,60px)}}
+/* fotka přes celou výšku na straně */
+.side{position:relative;padding-right:calc(33% + 4vw)}
+.side>.pic{position:absolute;right:0;top:0;width:33%;height:100%;max-width:none;object-fit:cover;margin:0}
+@media(max-width:900px){.side{padding-right:max(5vw,16px);padding-top:0}.side>.pic{position:static;width:calc(100% + 2*max(5vw,16px));margin-inline:calc(-1*max(5vw,16px));height:min(80vw,60svh)}}
+/* sloupce vyjedou při prvním zobrazení */
+@keyframes gx{from{clip-path:inset(0 100% 0 0)}}@keyframes gy{from{clip-path:inset(100% 0 0 0)}}
+.grow .yr i{animation:gx 1s cubic-bezier(.2,.7,.2,1) backwards}.grow .yr:nth-child(n+4) i{animation-delay:.15s}.grow .yr.now i{animation-delay:.45s}
+.grow .mon i{animation:gy .9s cubic-bezier(.2,.7,.2,1) backwards}
 </style>
 <section id="uvod" class="dark">
-<div class="top"><div class="sign"><h1>Letos jsme odehráli sté vystoupení</h1><p>Výroční schůze Záhumení Street Band, 26. prosince 2026. Přesně sedm let od založení kapely.</p></div><img src="logo.png" alt="Logo Záhumení Street Band"></div>
-<img class="ph" src="sono.jpg" alt="Kapela na turné v brněnském Sono centru">
+<img src="hero.jpg" alt="Devět členů Záhumení Street Band na pódiu na Lovce, před nimi kulatá cedule s logem">
+<div class="top"><h1>Letos jsme odehráli sté vystoupení</h1><p>Výroční schůze Záhumení Street Band, 26. prosince 2026. Přesně sedm let od založení kapely.</p></div>
 </section>
 
 <style>
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.figs .n{font-size:clamp(50px,7vw,100px);font-weight:700;display:block}
+.figs .n{font-size:clamp(50px,6vw,96px);font-weight:700;display:block}
 .years{display:grid;gap:9px}.yr{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;font-weight:600}
 .yr i{display:flex;align-items:center;justify-content:flex-end;height:38px;padding-right:12px;background:var(--sky);border-radius:0;font-style:normal;min-width:44px}
 .yr.now i{background:var(--gold);color:#111}
 @media(max-width:700px){.figs{grid-template-columns:1fr 1fr}}
 </style>
-<section id="cisla">
+<section id="cisla" class="side"><img class="pic" src="trombon.jpg" alt="Trombonista hraje mezi diváky v Sono centru" style="object-position:32% 50%">
 <h2>Nejnabitější rok, jaký jsme měli</h2>
 <div class="figs"><div><b class="n">25</b>vystoupení, loni 18</div><div><b class="n">15</b>zkoušek, loni 5 zkušebních dnů</div><div><b class="n">13</b>měst a obcí</div><div><b class="n">8</b>vystoupení jen v říjnu</div></div>
 <div class="years" id="years"></div>
@@ -86,6 +94,24 @@ h1{font-size:clamp(29px,4.9vw,70px)}
 </section>
 
 <style>
+#galerie{padding-inline:0;padding-bottom:0;gap:clamp(20px,3.4vh,36px)}#galerie>*{max-width:none}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(170px,26svh);gap:5px;flex:1}
+.gal button{border:0;border-radius:0;padding:0;overflow:hidden;min-height:0;cursor:zoom-in}
+.gal img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform .5s}
+.gal button:hover img{transform:scale(1.05)}.gal button:focus-visible{outline-offset:-4px}
+.gal button:nth-child(1){grid-area:span 2/span 2}.gal button:nth-child(1) img{object-position:50% 92%}.gal button:nth-child(2){grid-row:span 2}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:44vw}}
+#big{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0c0c0c;color:#fff}
+#big[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}#big img{width:100%;height:100%;object-fit:contain}
+#big .row{justify-content:center;padding:12px 16px}#big p{flex:0 1 560px;text-align:center}#big button{border-color:#6b6b6b}
+</style>
+<section id="galerie" class="dark">
+<h2>Rok 2026 ve fotkách</h2>
+<div class="gal" id="gal"><button type="button" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="opona.jpg" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading="lazy"></button><button type="button" aria-label="Zvětšit: Zákulisí turné, Sono centrum Brno"><img src="foyer.jpg" alt="Zákulisí turné, Sono centrum Brno" loading="lazy"></button><button type="button" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="david.jpg" alt="Letní koncert na Lovce, 31. července" loading="lazy"></button><button type="button" aria-label="Zvětšit: Poděkování na konci koncertu na Lovce"><img src="kytka.jpg" alt="Poděkování na konci koncertu na Lovce" loading="lazy"></button><button type="button" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="fedo.jpg" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna" loading="lazy"></button><button type="button" aria-label="Zvětšit: Festival Zlín žije, Pod Kaštany"><img src="zivy.jpg" alt="Festival Zlín žije, Pod Kaštany" loading="lazy"></button><button type="button" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="klavir.jpg" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna" loading="lazy"></button><button type="button" aria-label="Zvětšit: Celá parta v brněnském Sono centru"><img src="sono.jpg" alt="Celá parta v brněnském Sono centru" loading="lazy"></button></div>
+</section>
+<dialog id="big" aria-label="Fotka v plné velikosti"><img alt=""><div class="row"><button type="button" data-d="-1" aria-label="Předchozí fotka">←</button><p></p><button type="button" data-d="1" aria-label="Další fotka">→</button><button type="button" data-d="0">Zavřít</button></div></dialog>
+
+<style>
 #penize{background:light-dark(#f3f3f3,#1f1f1f)}#penize>.row{justify-content:center;gap:26px;flex-direction:column}
 .mon3{display:grid;gap:9px}.mon3 .yr{grid-template-columns:56px minmax(0,1fr)}.mon3 i{background:light-dark(#fff,#363636);white-space:nowrap;min-width:130px}
 .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
@@ -94,7 +120,7 @@ h1{font-size:clamp(29px,4.9vw,70px)}
 .li input{width:130px;height:44px;text-align:right;border:2px solid var(--gold);border-radius:6px;background:var(--bg);padding:0 10px;font-size:17px}
 .sum{font-size:23px;border-top:3px solid var(--ink);margin-top:4px;padding-top:12px}
 .warn{color:var(--red);font-weight:600}
-.fees{columns:3 330px;column-gap:36px}.fees .li{break-inside:avoid;font-size:16px}
+.fees{columns:3 330px;column-gap:36px}.fees .li{break-inside:avoid;font-size:16px}.fees .li>:first-child{flex:1 1 auto}.fees .li>span:last-child{white-space:normal;flex:0 1 auto;max-width:56%}
 @media(max-width:760px){.fees{columns:1}}
 </style>
 <section id="penize">
@@ -118,11 +144,11 @@ h1{font-size:clamp(29px,4.9vw,70px)}
 </section>
 
 <style>
-.tasks{columns:2;column-gap:56px}.tasks label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--line);break-inside:avoid;cursor:pointer;line-height:1.35}
+.tasks{columns:2;column-gap:40px}.tasks label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--line);break-inside:avoid;cursor:pointer;line-height:1.35}
 .tasks input{width:26px;height:26px;margin:0;accent-color:var(--gold)}
 @media(max-width:760px){.tasks{columns:1}}
 </style>
-<section id="ukoly">
+<section id="ukoly" class="side"><img class="pic" src="klobouk.jpg" alt="Klávesista v klobouku se směje a nasazuje si brýle" style="object-position:42% 50%">
 <h2 id="th">Co jsme si slíbili a jak to dopadlo</h2>
 <div class="tasks" id="tasks"></div>
 <p class="small soft">Stav podle zápisu ze srpna 2026, u Zelenáčovy Šopy a videa z Lovky podle webu. Co je hotové, můžete rovnou odškrtnout.</p>
@@ -154,7 +180,7 @@ h1{font-size:clamp(29px,4.9vw,70px)}
 nav{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:14px;display:flex;gap:6px;align-items:center;background:#0c0c0c;color:#fff;border:1px solid #6b6b6b;border-radius:10px;padding:5px;z-index:5;font-size:15px}
 nav button{border:0;padding:0 14px;min-width:44px}nav button:hover{background:#ffffff26}nav span{min-width:44px;text-align:center}
 </style>
-<nav aria-label="Ovládání prezentace"><button id="prev" aria-label="Předchozí část">←</button><span id="pos">1 / 9</span><button id="nxt" aria-label="Další část">→</button><button id="full">Celá obrazovka</button></nav>
+<nav aria-label="Ovládání prezentace"><button id="prev" aria-label="Předchozí část">←</button><span id="pos">1 / 10</span><button id="nxt" aria-label="Další část">→</button><button id="full">Celá obrazovka</button></nav>
 
 <script>
 {
@@ -164,11 +190,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nb=s=>s.replace(/(^|[\s(\u00a0])([vkszouaiVKSZOUAI]) /g,'$1$2'+NB).replace(/(\d)\. (?=\S)/g,'$1.'+NB);
 function fix(r){const w=document.createTreeWalker(r,4);while(w.nextNode()){const n=w.currentNode;if(/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode.nodeName))continue;const v=nb(n.data);if(v!==n.data)n.data=v}}
 // id, měsíc, den, název, místo, druh (v veřejné, s soukromé a firemní, t turné), honorář z kalendáře
-const G=[['g1',1,31,'Oslava','Malenovice, Pod Hradem','s',6000],['g2',3,20,'Oslava 4× 50','Zlín, zdravotnická škola','s',16000],['g3',4,9,'Vernisáž Ivana Mládka','Praha, Galerie Portheimka','v',15000],['g4',4,10,'Busking','Praha, Václavák a Anděl','v'],['g5',4,25,'Chutě Zlínského kraje','Zlín, Čiperova vila','v',15000],['g6',4,25,'Svatba','Slušovice, Restaurace Sud','s',15000],['g7',5,8,'Oslava','Kostelec, U Staňků','s',12000],['g8',5,9,'Otevírání pramenů','Luhačovice','v',15000],['g9',6,4,'Concours d’Elegance','Zlín, Čiperova vila','s',15000],['g10',6,7,'Firemní akce AWL','Otrokovice, Lanáček','s',16000],['g11',6,27,'Festival Zlín žije','Zlín, Pod Kaštany','v',21000],['g12',7,26,'Pomáhejme společně','Lukov, benefice','v',0],['g13',7,31,'Letní koncert ZSB','Hvozdná, Lovka','v',39000],['g14',8,9,'Hospůdka Na Moštárně','Neubuz','v',0],['g15',8,16,'Kvasická pouť','Kvasice, zámecký park','v',18000],['g16',8,29,'Festival FEDO','Zlín, park Komenského','v',12000],['g17',10,4,'115 let kostela','Trnava','v',17000],['g18',10,11,'Turné, odpoledne','Brno, Sono centrum','t',63000],['g19',10,11,'Turné, večer','Brno, Sono centrum','t',0],['g20',10,12,'Turné','Brno, Sono centrum','t',0],['g21',10,17,'Všesvatský jarmark','Rožnov pod Radhoštěm','v',20000],['g22',10,23,'Zasedání zastupitelstva','Hvozdná, divadlo','v',9000],['g23',10,24,'Turné','Zlín, Kongresové centrum','t',20000],['g24',10,25,'Turné','Plzeň, Parkhotel','t',32000],['g25',12,20,'80 let SDOM','Městské divadlo Zlín','v',20000]];
+const G=[['g1',1,31,'Oslava','Malenovice, Pod Hradem','s',6000],['g2',3,20,'Oslava 4× 50','Zlín, zdravotnická škola','s',16000],['g3',4,9,'Vernisáž Ivana Mládka','Praha, Galerie Portheimka','v',15000],['g4',4,10,'Busking','Praha, Václavák a Anděl','v'],['g5',4,25,'Chutě Zlínského kraje','Zlín, Čiperova vila','v',15000],['g6',4,25,'Svatba','Slušovice, Restaurace Sud','s',15000],['g7',5,8,'Oslava','Kostelec, U Staňků','s',12000],['g8',5,9,'Otevírání pramenů','Luhačovice','v',15000],['g9',6,4,'Concours d’Elegance','Zlín, Čiperova vila','s',15000],['g10',6,7,'Firemní akce AWL','Otrokovice, Lanáček','s',16000],['g11',6,27,'Festival Zlín žije','Zlín, Pod Kaštany','v',21000],['g12',7,26,'Pomáhejme společně','Lukov, benefice','v',0],['g13',7,31,'Letní koncert ZSB','Hvozdná, Lovka','v',39000],['g14',8,9,'Hospůdka Na Moštárně','Neubuz','v',0],['g15',8,16,'Kvasická pouť','Kvasice, zámecký park','v',18000],['g16',8,29,'Festival FEDO','Zlín, park Komenského','v',12000],['g17',10,4,'115 let kostela','Trnava','v',17000],['g18',10,11,'Turné s Kristiánem Šebkem, odpoledne','Brno, Sono centrum','t',63000],['g19',10,11,'Turné s Kristiánem Šebkem, večer','Brno, Sono centrum','t',0],['g20',10,12,'Turné s Kristiánem Šebkem','Brno, Sono centrum','t',0],['g21',10,17,'Všesvatský jarmark','Rožnov pod Radhoštěm','v',20000],['g22',10,23,'Zasedání zastupitelstva','Hvozdná, divadlo','v',9000],['g23',10,24,'Turné s Kristiánem Šebkem','Zlín, Kongresové centrum','t',20000],['g24',10,25,'Turné s Kristiánem Šebkem','Plzeň, Parkhotel','t',32000],['g25',12,20,'80 let SDOM','Městské divadlo Zlín','v',20000]];
 const Y=[[2020,7],[2021,4],[2022,15],[2023,16],[2024,17],[2025,18],[2026,25]];
 $('years').innerHTML=Y.map(([y,n])=>`<div class="yr ${y==2026?'now':''}">${y}<i style="width:${n/25*100}%">${n}</i></div>`).join('');
 
-const F=[['','Všechna'],['v','Veřejná'],['s','Soukromá a firemní'],['t','Turné']],M=['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'];let kind='',month=0;
+const F=[['','Všechna'],['v','Veřejná'],['s','Soukromá a firemní'],['t','Turné s Kristiánem Šebkem']],M=['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'];let kind='',month=0;
 $('filt').innerHTML=F.map(([k,l])=>`<button data-k="${k}">${l} ${G.filter(g=>!k||g[5]==k).length}</button>`).join('');
 $('mon').innerHTML=M.map((m,i)=>`<button data-m="${i+1}"><b></b><i></i>${m}</button>`).join('');
 function gigs(){
@@ -225,8 +251,17 @@ const sec=[...document.querySelectorAll('section')];let cur=0;
 const go=i=>sec[Math.max(0,Math.min(sec.length-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 function where(){cur=0;sec.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)cur=i});$('pos').textContent=cur+1+' / '+sec.length}
 addEventListener('scroll',where,{passive:true});$('prev').onclick=()=>go(cur-1);$('nxt').onclick=()=>go(cur+1);
-addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.nodeName)&&e.target.type!='checkbox')return;const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(cur+d)}});
+addEventListener('keydown',e=>{if($('big').open){const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();show(ph+d)}return}if(/INPUT|TEXTAREA/.test(e.target.nodeName)&&e.target.type!='checkbox')return;const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(cur+d)}});
 $('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch?.(()=>{})};
+
+// galerie
+const pics=[...$('gal').querySelectorAll('img')];let ph=0;
+function show(i){ph=(i+pics.length)%pics.length;const b=$('big');b.querySelector('img').src=pics[ph].src;b.querySelector('img').alt=pics[ph].alt;b.querySelector('p').textContent=nb(pics[ph].alt);if(!b.open)b.showModal()}
+$('gal').onclick=e=>{const b=e.target.closest('button');if(b)show([...$('gal').children].indexOf(b))};
+$('big').onclick=e=>{const d=e.target.dataset?.d;if(d==='0'||e.target.nodeName=='IMG')$('big').close();else if(d)show(ph+ +d)};
+// první zobrazení části: čísla se napočítají, sloupce vyjedou
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>{for(const{isIntersecting:v,target:t}of es)if(v){io.unobserve(t);t.classList.add('grow');setTimeout(()=>t.classList.remove('grow'),1700);
+ for(const n of t.querySelectorAll('.figs .n')){const z=+n.textContent,a=performance.now();const f=x=>{const p=Math.min(1,Math.max(0,(x-a)/1100));n.textContent=Math.round(z*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}},{threshold:.2});['cisla','koncerty','penize'].forEach(i=>io.observe($(i)))}
 
 const all=()=>{const a=document.activeElement;if(!(editing&&a?.dataset?.k))money();tasks();notes()};
 gigs();all();fix(document.body);where();
