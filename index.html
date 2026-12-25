@@ -63,20 +63,18 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 
 <style>
 .mon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:150px}
-.mon button{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;border:0;padding:0;border-radius:6px;font-size:15px}
-.mon button i{width:100%;background:#fff;border-radius:5px 5px 0 0;min-height:3px}
-.mon button[aria-pressed=true]{background:none;color:var(--gold)}.mon button[aria-pressed=true] i{background:var(--gold)}
+.mon div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:15px;font-weight:600}
+.mon div i{width:100%;background:#b0b0b0;border-radius:5px 5px 0 0;min-height:3px}
 .gigs{columns:3 300px;column-gap:36px;min-height:340px}
 .gig{break-inside:avoid;display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);line-height:1.3}
 .gig b{white-space:nowrap}.gig span span{color:var(--soft);display:block;font-size:16px}
-@media(max-width:640px){#filt{display:grid;align-items:stretch;grid-template-columns:1fr 1fr;gap:8px}#filt button{padding:8px 6px;font-size:15px;line-height:1.25}.mon{gap:4px}.mon button{font-size:13px}.gig{grid-template-columns:62px minmax(0,1fr)}}
+@media(max-width:640px){.mon{gap:4px}.mon div{font-size:13px}.gig{grid-template-columns:62px minmax(0,1fr)}}
 .dark button[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}
 </style>
 <section id="koncerty" class="dark">
 <h2>Přehled odehraných akcí v roce 2026</h2>
-<div class="row" id="filt"></div>
 <div class="mon" id="mon" aria-label="Vystoupení podle měsíců"></div>
-<div class="gigs" id="gigs" aria-live="polite"></div>
+<div class="gigs" id="gigs"></div>
 </section>
 
 <style>
@@ -89,14 +87,14 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <h2>Čtyři chvíle, které stojí za připomenutí</h2>
 <div class="mom"><img src="poster.jpg" alt="Plakát letního koncertu na Lovce 31. července 2026">
 <ul><li><h3>Praha s Ivanem Mládkem</h3><p>9. dubna jsme hráli na jeho vernisáži v Galerii Portheimka. Druhý den následoval busking na Václavském náměstí a na Andělu.</p></li>
-<li><h3>2. velký koncert na Lovce</h3><p>31. července večer s hosty a novými skladbami, třeba Ice Cream, My Gal Sal nebo Škoda lásky. Předcházelo mu pět zkoušek.</p></li>
+<li><h3>2. velký koncert na Lovce</h3><p>31. července večer s hosty a novými skladbami, třeba Ice Cream, My Gal Sal nebo Škoda lásky. Čekali jsme více diváků.</p></li>
 <li><h3>Turné a sté vystoupení</h3><p>S Kristiánem Šebkem a Slawinski Orchestra třikrát v brněnském Sono centru, pak ve Zlíně a v Plzni. Zlínský koncert 24. října byl náš stý.</p></li>
 <li><h3>Hudba pro Divadlo Hvozdná</h3><p>Pro inscenaci Je třeba zabít Sekala jsme upravili a nahráli hudbu. Drama z hanácké dědiny za německé okupace mělo premiéru 21. listopadu.</p></li></ul></div>
 </section>
 
 <style>
 #penize{background:light-dark(#f3f3f3,#1f1f1f)}#penize>.row{justify-content:center;gap:26px;flex-direction:column}
-.mon3{display:grid;gap:9px}.mon3 .yr{grid-template-columns:56px minmax(0,1fr)}.mon3 i{background:light-dark(#fff,#363636);white-space:nowrap;min-width:130px}
+.mon3{display:grid;gap:9px}.mon3 .yr{grid-template-columns:56px minmax(0,1fr)}.mon3 i{background:light-dark(#d6d6d6,#4a4a4a);white-space:nowrap;min-width:130px}
 .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
 .li{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:6px 0;border-top:1px solid light-dark(#d4d4d4,#414141);line-height:1.25;min-height:40px}
 .li>:last-child{white-space:nowrap;font-weight:600;text-align:right}
@@ -315,18 +313,9 @@ const G=[['g1',1,31,'Oslava','Malenovice, Pod Hradem','s',6000],['g2',3,20,'Osla
 const Y=[[2020,7],[2021,4],[2022,15],[2023,16],[2024,17],[2025,18],[2026,25]];
 $('years').innerHTML=Y.map(([y,n])=>`<div class="yr ${y==2026?'now':''}">${y}<i style="width:${n/25*100}%">${n}</i></div>`).join('');
 
-const F=[['','Všechna'],['v','Veřejná'],['s','Soukromá a firemní'],['t','Turné s Kristiánem Šebkem']],M=['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'];let kind='',month=0;
-$('filt').innerHTML=F.map(([k,l])=>`<button data-k="${k}">${l} ${G.filter(g=>!k||g[5]==k).length}</button>`).join('');
-$('mon').innerHTML=M.map((m,i)=>`<button data-m="${i+1}"><b></b><i></i>${m}</button>`).join('');
-function gigs(){
- const a=G.filter(g=>!kind||g[5]==kind);
- for(const b of $('filt').children)b.setAttribute('aria-pressed',b.dataset.k==kind);
- for(const b of $('mon').children){const n=a.filter(g=>g[1]==b.dataset.m).length;b.setAttribute('aria-pressed',b.dataset.m==month);b.firstChild.textContent=n||'';b.children[1].style.height=n*11+'px';b.setAttribute('aria-label',M[b.dataset.m-1]+': '+n)}
- const r=a.filter(g=>!month||g[1]==month);
- $('gigs').innerHTML=r.map(g=>`<div class="gig"><b>${g[2]}. ${g[1]}.</b><span>${g[3]}<span>${g[4]}</span></span></div>`).join('')||'<p>V tomto měsíci nic takového nebylo.</p>';fix($('gigs'));
-}
-$('filt').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;month=0;gigs()}};
-$('mon').onclick=e=>{const b=e.target.closest('button');if(b){month=month==b.dataset.m?0:+b.dataset.m;gigs()}};
+const M=['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'];
+$('mon').innerHTML=M.map((m,i)=>{const n=G.filter(g=>g[1]==i+1).length;return `<div><b>${n||''}</b><i style="height:${n*11}px"></i>${m}</div>`}).join('');
+$('gigs').innerHTML=G.map(g=>`<div class="gig"><b>${g[2]}. ${g[1]}.</b><span>${g[3]}<span>${g[4]}</span></span></div>`).join('');
 
 // uložené hodnoty: databáze stránky, záloha v prohlížeči
 const KEY='zsb-schuze-2026';let S={},db=null,editing=false;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
@@ -390,7 +379,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new Intersec
  for(const n of t.querySelectorAll('.figs .n')){const z=+n.textContent,a=performance.now();const f=x=>{const p=Math.min(1,Math.max(0,(x-a)/1100));n.textContent=Math.round(z*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}},{threshold:.2});['cisla','koncerty','penize'].forEach(i=>io.observe($(i)))}
 
 const all=()=>{const a=document.activeElement;if(!(editing&&a?.dataset?.k))money();tasks();notes()};
-gigs();all();fix(document.body);
+all();fix(document.body);
 (async()=>{try{db=await window.claude?.use?.('db')||null;if(!db)return;
  db.collection('zapis').onSnapshot(s=>{for(const d of s.docs)if(!(d.id in T))S[d.id]=d.data().v;all()},()=>say('Uložené hodnoty se nepodařilo načíst.'))}catch{db=null}})();
 }
