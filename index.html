@@ -69,6 +69,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .gigs{columns:3 300px;column-gap:36px;min-height:340px}
 .gig{break-inside:avoid;display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);line-height:1.3}
 .gig b{white-space:nowrap}.gig span span{color:var(--soft);display:block;font-size:16px}
+@media(max-width:640px){#filt{display:grid;align-items:stretch;grid-template-columns:1fr 1fr;gap:8px}#filt button{padding:8px 6px;font-size:15px;line-height:1.25}.mon{gap:4px}.mon button{font-size:13px}.gig{grid-template-columns:62px minmax(0,1fr)}}
 .dark button[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}
 </style>
 <section id="koncerty" class="dark">
@@ -101,7 +102,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .gal img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .gal button:hover img{transform:scale(1.04)}.gal button:focus-visible{outline-offset:-4px}
 .more{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:4px 16px 0;margin-inline:auto}
-@media(max-width:760px){.gal button{flex-basis:calc(var(--a)*170px)}}
+@media(max-width:760px){.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:4px}.gal button{aspect-ratio:1}.gal .w{grid-column:1/-1;aspect-ratio:16/10}.gal img{object-position:50% 38%}
+.more{flex-direction:column;align-items:stretch}.more .btn{justify-content:center}}
 #big{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0c0c0c;color:#fff}
 #big[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}#big img{width:100%;height:100%;object-fit:contain}
 #big .row{justify-content:center;padding:12px 16px}#big p{flex:0 1 560px;text-align:center}#big button{border-color:#6b6b6b}
@@ -109,12 +111,12 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <section id="galerie" class="dark">
 <h2>Rok 2026 ve fotkách</h2>
 <div class="gal" id="gal">
-<button type="button" style="--a:2.030" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="parta.jpg" width="2000" height="985" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna"></button>
+<button type="button" class="w" style="--a:2.030" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="parta.jpg" width="2000" height="985" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna"></button>
 <button type="button" style="--a:0.749" aria-label="Zvětšit: Busking v Praze, Nové Město, 10. dubna"><img src="praha2.jpg" width="650" height="868" alt="Busking v Praze, Nové Město, 10. dubna" loading=lazy></button>
-<button type="button" style="--a:1.342" aria-label="Zvětšit: Společná fotka v galerii, duben"><img src="galerie.jpg" width="1068" height="796" alt="Společná fotka v galerii, duben" loading=lazy></button>
+<button type="button" class="w" style="--a:1.342" aria-label="Zvětšit: Společná fotka v galerii, duben"><img src="galerie.jpg" width="1068" height="796" alt="Společná fotka v galerii, duben" loading=lazy></button>
 <button type="button" style="--a:0.749" aria-label="Zvětšit: Busking v Praze, 10. dubna"><img src="praha1.jpg" width="650" height="868" alt="Busking v Praze, 10. dubna" loading=lazy></button>
 <button type="button" style="--a:0.784" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="megafon.jpg" width="1000" height="1275" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
-<button type="button" style="--a:1.511" aria-label="Zvětšit: Otevírání pramenů, průvod v Luhačovicích"><img src="luha2.jpg" width="1068" height="707" alt="Otevírání pramenů, průvod v Luhačovicích" loading=lazy></button>
+<button type="button" class="w" style="--a:1.511" aria-label="Zvětšit: Otevírání pramenů, průvod v Luhačovicích"><img src="luha2.jpg" width="1068" height="707" alt="Otevírání pramenů, průvod v Luhačovicích" loading=lazy></button>
 <button type="button" style="--a:0.749" aria-label="Zvětšit: Oslava v Kostelci, 8. května"><img src="kostelec2.jpg" width="650" height="868" alt="Oslava v Kostelci, 8. května" loading=lazy></button>
 <button type="button" style="--a:1.501" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="kapela.jpg" width="1400" height="933" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
 <button type="button" style="--a:0.952" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="harmonika.jpg" width="900" height="945" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
@@ -122,17 +124,17 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <button type="button" style="--a:0.749" aria-label="Zvětšit: Busking na Václavském náměstí, 10. dubna"><img src="praha3.jpg" width="650" height="868" alt="Busking na Václavském náměstí, 10. dubna" loading=lazy></button>
 <button type="button" style="--a:0.749" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Plzeň, 25. října"><img src="plzen1.jpg" width="650" height="868" alt="Turné s Kristiánem Šebkem, Plzeň, 25. října" loading=lazy></button>
 <button type="button" style="--a:0.855" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="trumpeta.jpg" width="900" height="1053" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
-<button type="button" style="--a:1.342" aria-label="Zvětšit: Firemní akce AWL, Otrokovice, 7. června"><img src="otrokovice.jpg" width="1068" height="796" alt="Firemní akce AWL, Otrokovice, 7. června" loading=lazy></button>
+<button type="button" class="w" style="--a:1.342" aria-label="Zvětšit: Firemní akce AWL, Otrokovice, 7. června"><img src="otrokovice.jpg" width="1068" height="796" alt="Firemní akce AWL, Otrokovice, 7. června" loading=lazy></button>
 <button type="button" style="--a:1.501" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="zpevak.jpg" width="1400" height="933" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
 <button type="button" style="--a:0.787" aria-label="Zvětšit: Zákulisí turné, Sono centrum Brno, 11. října"><img src="chodba.jpg" width="650" height="826" alt="Zákulisí turné, Sono centrum Brno, 11. října" loading=lazy></button>
-<button type="button" style="--a:1.014" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="opona.jpg" width="1500" height="1479" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
+<button type="button" class="w" style="--a:1.014" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="opona.jpg" width="1500" height="1479" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
 <button type="button" style="--a:1.502" aria-label="Zvětšit: Festival Zlín žije, Pod Kaštany"><img src="david2.jpg" width="1400" height="932" alt="Festival Zlín žije, Pod Kaštany" loading=lazy></button>
 <button type="button" style="--a:0.926" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="suzafon2.jpg" width="900" height="972" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
 <button type="button" style="--a:1.501" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="host.jpg" width="1400" height="933" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
 <button type="button" style="--a:0.749" aria-label="Zvětšit: Otevírání pramenů, Luhačovice, 9. května"><img src="luha1.jpg" width="650" height="868" alt="Otevírání pramenů, Luhačovice, 9. května" loading=lazy></button>
-<button type="button" style="--a:2.057" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="fedo.jpg" width="1600" height="778" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna" loading=lazy></button>
+<button type="button" class="w" style="--a:2.057" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="fedo.jpg" width="1600" height="778" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna" loading=lazy></button>
 <button type="button" style="--a:0.952" aria-label="Zvětšit: Zákulisí turné, Sono centrum Brno"><img src="foyer.jpg" width="1300" height="1365" alt="Zákulisí turné, Sono centrum Brno" loading=lazy></button>
-<button type="button" style="--a:1.342" aria-label="Zvětšit: Zvuková zkouška v Sono centru, 11. října"><img src="zkouska.jpg" width="1068" height="796" alt="Zvuková zkouška v Sono centru, 11. října" loading=lazy></button>
+<button type="button" class="w" style="--a:1.342" aria-label="Zvětšit: Zvuková zkouška v Sono centru, 11. října"><img src="zkouska.jpg" width="1068" height="796" alt="Zvuková zkouška v Sono centru, 11. října" loading=lazy></button>
 <button type="button" style="--a:0.559" aria-label="Zvětšit: Před plzeňským pivovarem, 25. října"><img src="plzen2.jpg" width="485" height="868" alt="Před plzeňským pivovarem, 25. října" loading=lazy></button>
 <button type="button" style="--a:1.501" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="moderator.jpg" width="1400" height="933" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
 <button type="button" style="--a:0.813" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="bubenik.jpg" width="900" height="1107" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
@@ -140,7 +142,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <button type="button" style="--a:0.749" aria-label="Zvětšit: Oslava v Kostelci, 8. května"><img src="kostelec1.jpg" width="650" height="868" alt="Oslava v Kostelci, 8. května" loading=lazy></button>
 <button type="button" style="--a:1.503" aria-label="Zvětšit: Festival Zlín žije, Pod Kaštany"><img src="zivy.jpg" width="1500" height="998" alt="Festival Zlín žije, Pod Kaštany" loading=lazy></button>
 <button type="button" style="--a:1.502" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="klavir.jpg" width="1200" height="799" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna" loading=lazy></button>
-<button type="button" style="--a:1.500" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="david.jpg" width="1600" height="1067" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
+<button type="button" class="w" style="--a:1.500" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="david.jpg" width="1600" height="1067" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
 </div>
 <p class="more"><a class="btn" href="https://drive.google.com/drive/folders/1tt3vbTd5cUHd2hqiKr2hhnVX7rE5Vuu0?usp=sharing" target="_blank" rel="noopener">Více fotek na Google Disku</a> <a class="btn" href="https://photos.icloud.com/shared/album/086AGxpvZbWwXoxHDNzudNqTA" target="_blank" rel="noopener">Více fotek na iCloudu</a></p>
 </section>
@@ -156,7 +158,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .sum{font-size:23px;border-top:3px solid var(--ink);margin-top:4px;padding-top:12px}
 .warn{color:var(--red);font-weight:600}
 .fees{columns:3 330px;column-gap:36px}.fees .li{break-inside:avoid;font-size:16px}.fees .li>:first-child{flex:1 1 auto}.fees .li>span:last-child{white-space:normal;flex:0 1 auto;max-width:56%}
-@media(max-width:760px){.fees{columns:1}}
+@media(max-width:760px){.fees{columns:1}.fees .li>*{text-wrap:balance}}
 </style>
 <section id="penize">
 <div class="row"><h2 id="mh">Hospodaření</h2><button id="edit" aria-pressed="false">Upravit částky</button></div>
@@ -168,7 +170,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 #vydaje table{width:100%;border-collapse:collapse;font-size:18px}#vydaje th,#vydaje td{padding:4px 0 4px 14px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
 #vydaje th:first-child,#vydaje td:first-child{text-align:left;padding-left:0;white-space:normal}#vydaje thead th{border:0;font-weight:700}
 #vydaje .y{font-weight:700}#vydaje .t td{border-top:3px solid var(--ink);font-weight:700}#vydaje .o td{color:var(--red);font-weight:600}
-@media(max-width:600px){#vydaje table{font-size:14px}#vydaje th,#vydaje td{padding-left:8px}}
+@media(max-width:600px){#vydaje table{font-size:14px}#vydaje th,#vydaje td{padding:6px 0 6px 7px}}
 </style>
 <section id="vydaje">
 <h2>Přehled příjmů a výdajů</h2>
@@ -179,8 +181,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 #clenove{background:light-dark(#f3f3f3,#1f1f1f)}
 #clenove table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.4}#clenove th,#clenove td{padding:4px 0 4px 14px;text-align:right;border-top:1px solid light-dark(#d4d4d4,#414141);white-space:nowrap}
 #clenove th:first-child,#clenove td:first-child{text-align:left;padding-left:0;white-space:normal}#clenove thead th{border:0}#clenove .y{font-weight:700}
-#clenove .g th{padding-top:12px;color:var(--red);border:0}#clenove .t td{border-top:3px solid var(--ink);font-weight:700}
-@media(max-width:600px){#clenove table{font-size:14px}#clenove th,#clenove td{padding-left:8px}}
+#clenove small{font-size:15px;color:var(--soft);margin-left:12px}#clenove .g th{padding-top:12px;color:var(--red);border:0}#clenove .t td{border-top:3px solid var(--ink);font-weight:700}
+@media(max-width:600px){#clenove table{font-size:14px}#clenove th,#clenove td{padding:6px 0 6px 7px;vertical-align:top}#clenove small{display:block;margin:0;font-size:13px;line-height:1.3}}
 </style>
 <section id="clenove">
 <h2>Honoráře členů a záskoků 2026</h2>
@@ -194,12 +196,13 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <tr><td>Kryštof Březík</td><td>27 700</td><td>6 000</td><td class="y">33 700</td></tr>
 <tr><td>Jaroslav Derka</td><td>20 000</td><td>–</td><td class="y">20 000</td></tr>
 <tr class="g"><th colspan="4">Záskoky</th></tr>
-<tr><td>Stanislav Holba, turné s Kristiánem Šebkem 10 000 Kč a SDOM 3 000 Kč</td><td>13 000</td><td>–</td><td class="y">13 000</td></tr>
-<tr><td>Václav Březík, Čiperova vila, Slušovice, Zlín žije a Neubuz</td><td>6 000</td><td>–</td><td class="y">6 000</td></tr>
-<tr><td>Tomáš Gerych, SDOM</td><td>3 000</td><td>–</td><td class="y">3 000</td></tr>
-<tr><td>Přemysl Kozmík, Hvozdná</td><td>1 500</td><td>–</td><td class="y">1 500</td></tr>
+<tr><td>Stanislav Holba<small>turné s Kristiánem Šebkem 10&nbsp;000&nbsp;Kč, SDOM 3&nbsp;000&nbsp;Kč</small></td><td>13 000</td><td>–</td><td class="y">13 000</td></tr>
+<tr><td>Václav Březík<small>Čiperova vila, Slušovice, Zlín žije a Neubuz</small></td><td>6 000</td><td>–</td><td class="y">6 000</td></tr>
+<tr><td>Záskok klavír KUC</td><td>3 000</td><td>–</td><td class="y">3 000</td></tr>
+<tr><td>Tomáš Gerych<small>SDOM</small></td><td>3 000</td><td>–</td><td class="y">3 000</td></tr>
+<tr><td>Přemysl Kozmík<small>Hvozdná</small></td><td>1 500</td><td>–</td><td class="y">1 500</td></tr>
 <tr><td>Společná cesta do Brna a parkovné</td><td>–</td><td>1 000</td><td class="y">1 000</td></tr>
-<tr class="t"><td>Celkem</td><td>265 100</td><td>25 505</td><td class="y">290 605</td></tr>
+<tr class="t"><td>Celkem</td><td>268 100</td><td>25 505</td><td class="y">293 605</td></tr>
 </tbody></table>
 </section>
 
@@ -227,7 +230,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <style>
 .dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px}
 .dec textarea{display:block;width:100%;min-height:74px;margin-top:10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 12px;resize:vertical;font-size:17px}
-.dec label p{margin-top:4px}.dec label:last-child:nth-child(odd){grid-column:1/-1}
+.dec label p{margin-top:4px}.dec label:last-child:nth-child(odd){grid-column:1/-1}@media(max-width:600px){#rozhodnuti>.row{flex-direction:column;align-items:stretch}#rozhodnuti .btn{justify-content:center}#mh+button{align-self:center}}
 @media(max-width:760px){.dec{grid-template-columns:1fr}}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--gold);border-radius:8px;background:var(--gold);color:#111;font-weight:600;text-decoration:none}
 </style>
@@ -245,7 +248,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nb=s=>s.replace(/(^|[\s(\u00a0])([vkszouaiVKSZOUAI]) /g,'$1$2'+NB).replace(/(\d)\. (?=\S)/g,'$1.'+NB);
 function fix(r){const w=document.createTreeWalker(r,4);while(w.nextNode()){const n=w.currentNode;if(/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode.nodeName))continue;const v=nb(n.data);if(v!==n.data)n.data=v}}
 // id, měsíc, den, název, místo, druh (v veřejné, s soukromé a firemní, t turné), honorář z kalendáře
-const G=[['g1',1,31,'Oslava','Malenovice, Pod Hradem','s',6000],['g2',3,20,'Oslava 4× 50','Zlín, zdravotnická škola','s',16000],['g3',4,9,'Vernisáž Ivana Mládka','Praha, Galerie Portheimka','v',15000],['g4',4,10,'Busking','Praha, Václavák a Anděl','v'],['g5',4,25,'Chutě Zlínského kraje','Zlín, Čiperova vila','v',15000],['g6',4,25,'Svatba','Slušovice, Restaurace Sud','s',15000],['g7',5,8,'Oslava','Kostelec, U Staňků','s',12000],['g8',5,9,'Otevírání pramenů','Luhačovice','v',15000],['g9',6,4,'Concours d’Elegance','Zlín, Čiperova vila','s',15000],['g10',6,7,'Firemní akce AWL','Otrokovice, Lanáček','s',16000],['g11',6,27,'Festival Zlín žije','Zlín, Pod Kaštany','v',21000],['g12',7,26,'Pomáhejme společně','Lukov, benefice','v',0],['g13',7,31,'Letní koncert ZSB','Hvozdná, Lovka','v',39000],['g14',8,9,'Hospůdka Na Moštárně','Neubuz','v',0],['g15',8,16,'Kvasická pouť','Kvasice, zámecký park','v',18000],['g16',8,29,'Festival FEDO','Zlín, park Komenského','v',12000],['g17',10,4,'115 let kostela','Trnava','v',17000],['g18',10,11,'Turné s Kristiánem Šebkem, odpoledne','Brno, Sono centrum','t',63000],['g19',10,11,'Turné s Kristiánem Šebkem, večer','Brno, Sono centrum','t',0],['g20',10,12,'Turné s Kristiánem Šebkem','Brno, Sono centrum','t',0],['g21',10,17,'Všesvatský jarmark','Rožnov pod Radhoštěm','v',20000],['g22',10,23,'Zasedání zastupitelstva','Hvozdná, divadlo','v',9000],['g23',10,24,'Turné s Kristiánem Šebkem','Zlín, Kongresové centrum','t',20000],['g24',10,25,'Turné s Kristiánem Šebkem','Plzeň, Parkhotel','t',32000],['g25',12,20,'80 let SDOM','Městské divadlo Zlín','v',20000]];
+const G=[['g1',1,31,'Oslava','Malenovice, Pod Hradem','s',6000],['g2',3,20,'Oslava 4× 50','Zlín, zdravotnická škola','s',16000],['g3',4,9,'Vernisáž Ivana Mládka','Praha, Galerie Portheimka','v',15000],['g4',4,10,'Busking','Praha, Václavák a Anděl','v'],['g5',4,25,'Chutě Zlínského kraje','Zlín, Čiperova vila','v',15000],['g6',4,25,'Svatba','Slušovice, Restaurace Sud','s',15000],['g7',5,8,'Oslava','Kostelec, U Staňků','s',12000],['g8',5,9,'Otevírání pramenů','Luhačovice','v',15000],['g9',6,4,'Concours d’Elegance','Zlín, Čiperova vila','s',15000],['g10',6,7,'Firemní akce AWL','Otrokovice, Lanáček','s',16000],['g11',6,27,'Festival Zlín žije','Zlín, Pod Kaštany','v',21000],['g12',7,26,'Pomáhejme společně','Lukov, benefice','v',0],['g13',7,31,'Letní koncert ZSB','Hvozdná, Lovka','v',39000],['g14',8,9,'Hospůdka Na Moštárně','Neubuz','v',0],['g15',8,16,'Kvasická pouť','Kvasice, zámecký park','v',18000],['g16',8,29,'Festival FEDO','Zlín, park Komenského','v',12000],['g17',10,4,'115 let kostela','Trnava','v',17000],['g18',10,11,'Turné s Kristiánem Šebkem, odpoledne','Brno, Sono centrum','t',63000],['g19',10,11,'Turné s Kristiánem Šebkem, večer','Brno, Sono centrum','t',0],['g20',10,12,'Turné s Kristiánem Šebkem','Brno, Sono centrum','t',0],['g21',10,17,'Všesvatský jarmark','Rožnov pod Radhoštěm','v',20000],['g22',10,23,'Zasedání zastupitelstva','Hvozdná, divadlo','v',9000],['g23',10,24,'Turné s Kristiánem Šebkem','Zlín, Kongresové centrum','t',20000],['g24',10,25,'Turné s Kristiánem Šebkem','Plzeň, Parkhotel','t',32000],['g25',12,20,'80 let SDOM','Městské divadlo Zlín','v',20000]];
 const Y=[[2020,7],[2021,4],[2022,15],[2023,16],[2024,17],[2025,18],[2026,25]];
 $('years').innerHTML=Y.map(([y,n])=>`<div class="yr ${y==2026?'now':''}">${y}<i style="width:${n/25*100}%">${n}</i></div>`).join('');
 
@@ -269,7 +272,7 @@ function put(k,v){S[k]=v;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
  clearTimeout(T[k]);T[k]=setTimeout(()=>{delete T[k];if(!db)return say('Uloženo jen v tomto prohlížeči.');Q[k]=(Q[k]||Promise.resolve()).then(()=>db.doc('zapis/'+k).set({v:S[k]})).then(()=>say('Uloženo.'),()=>say('Uložení se nepovedlo, hodnota zůstává v tomto prohlížeči.'))},600)}
 function say(t){$('cop').textContent=t}
 const num=s=>{s=String(s).replace(/[^\d]/g,'');return s?+s:null};
-const NOTE={g13:'39'+NB+'000'+NB+'Kč i s Neubuzí',g14:'v částce za Lovku',g18:'63'+NB+'000'+NB+'Kč za 3× Brno',g19:'v částce za Brno',g20:'v částce za Brno',g12:'bez honoráře',g4:'není na účtu',g25:'20'+NB+'000'+NB+'Kč, čeká na platbu'};
+const NOTE={g13:'39'+NB+'000'+NB+'Kč i s Neubuzí',g14:'v částce za Lovku',g18:'63'+NB+'000'+NB+'Kč za'+NB+'3×'+NB+'Brno',g19:'v částce za Brno',g20:'v částce za Brno',g12:'bez honoráře',g4:'není na účtu',g25:'20'+NB+'000'+NB+'Kč, čeká na platbu'};
 const fee=g=>g[0] in S?S[g[0]]:(g[6]??null);
 const cell=(k,v,l)=>editing?`<input id="i-${k}" data-k="${k}" inputmode="numeric" aria-label="${l}" placeholder="Kč" value="${v??''}">`:`<span>${v==null?'doplnit':kc(v)}</span>`;
 function totals(){
@@ -285,7 +288,7 @@ function money(){
  $('fees').innerHTML=G.map(g=>`<div class="li"><span>${g[2]}. ${g[1]}. ${feeName(g)}</span>${!editing&&NOTE[g[0]]&&!(g[0] in S)?`<span>${NOTE[g[0]]}</span>`:cell(g[0],fee(g),'Honorář '+feeName(g))}</div>`).join('');
  totals();
 }
-const V=[['Příjmy na účet',110400,166500,387000,'y'],['Příjmy mimo účet nebo na cestě',14000,0,20000,'y'],['Honoráře členům',71300,80900,241600],['Záskoky a hosté',2000,5000,23500],['Cestovné',700,5250,25505],['Útrata',2740,11930,28133],['Ozvučení',12800,8000,18500],['Technika a nástroje',0,44573,14107],['Nahrávání',0,16500,0],['Web a propagace',4851,2716,2294],['Odměna pro manažera',0,3000,0],['Daň a odvody',0,0,6720],['Výdaje celkem',98730,182789,391859,'t'],['Zůstatek celkem',37701,21412,56553,'t']];
+const V=[['Příjmy na účet',110400,166500,387000,'y'],['Příjmy mimo účet nebo na cestě',14000,0,20000,'y'],['Honoráře členům',71300,80900,241600],['Záskoky a hosté',2000,5000,26500],['Cestovné',700,5250,25505],['Útrata',2740,11930,28133],['Ozvučení',12800,8000,18500],['Technika a nástroje',0,44573,11107],['Nahrávání',0,16500,0],['Web a propagace',4851,2716,2294],['Odměna pro manažera',0,3000,0],['Daň a odvody',0,0,6720],['Výdaje celkem',98730,182789,391859,'t'],['Zůstatek celkem',37701,21412,56553,'t']];
 $('out').tBodies[0].innerHTML=V.map(([l,a,b,c,k])=>`<tr class="${k||''}"><td>${l}</td>${[a,b,c].map(n=>`<td>${n?n.toLocaleString('cs-CZ').replace(/\s/g,NB):'–'}</td>`).join('')}</tr>`).join('');
 $('edit').onclick=()=>{editing=!editing;$('edit').setAttribute('aria-pressed',editing);$('edit').textContent=editing?'Hotovo':'Upravit částky';money()};
 $('penize').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){put(k,num(e.target.value));totals()}});
