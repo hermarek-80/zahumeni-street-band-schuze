@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Výroční schůze ZSB 2026</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#111,#f5f5f5);--soft:light-dark(#595959,#bdbdbd);--line:light-dark(#dcdcdc,#3a3a3a);--black:#0c0c0c;--sky:light-dark(#ededed,#2a2a2a);--gold:#c9a24b;--red:light-dark(#7d5f16,#dcb969)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 Raleway,"Century Gothic",Arial,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3,.n{line-height:1.15;font-weight:800;margin:0;text-wrap:balance}
+h1,h2{text-transform:uppercase;letter-spacing:.07em}h2{font-size:clamp(25px,3.1vw,42px);text-align:center}h1::after,h2::after{content:"";display:block;width:54px;height:6px;background:var(--gold);margin-top:.55em}h2::after{margin-inline:auto}h3{font-size:22px}p{margin:0;max-width:62ch}
+section{min-height:100svh;padding:clamp(40px,6vh,84px) max(5vw,16px) 90px;display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,3.6vh,42px)}
+section>*{width:100%;max-width:1240px;margin-inline:auto}
+.dark{background:var(--black);color:#fff;--ink:#fff;--soft:#c4c4c4;--line:#3d3d3d;--red:#dcb969}
+.soft{color:var(--soft)}.small{font-size:15px}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:2px solid currentColor;border-radius:8px;background:none;cursor:pointer;font-weight:600}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#uvod{padding:0;gap:0;justify-content:stretch}
+#uvod>*{max-width:none}
+.top{flex:1;padding:clamp(24px,5vh,60px) max(5vw,16px) 30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:center}
+h1{font-size:clamp(29px,4.9vw,70px)}
+.sign p{font-size:clamp(17px,1.6vw,22px);margin-top:20px}
+.top img{width:clamp(120px,17vw,230px);display:block}
+.ph{display:block;width:100%;height:46svh;object-fit:cover;object-position:50% 30%}
+@media(max-width:640px){.top{grid-template-columns:1fr}.top img{width:104px;grid-row:1}}
+</style>
+<section id="uvod" class="dark">
+<div class="top"><div class="sign"><h1>Letos jsme odehráli sté vystoupení</h1><p>Výroční schůze Záhumení Street Band, 26. prosince 2026. Přesně sedm let od založení kapely.</p></div><img src="logo.png" alt="Logo Záhumení Street Band"></div>
+<img class="ph" src="sono.jpg" alt="Kapela na turné v brněnském Sono centru">
+</section>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.figs .n{font-size:clamp(50px,7vw,100px);font-weight:700;display:block}
+.years{display:grid;gap:9px}.yr{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;font-weight:600}
+.yr i{display:flex;align-items:center;justify-content:flex-end;height:38px;padding-right:12px;background:var(--sky);border-radius:0;font-style:normal;min-width:44px}
+.yr.now i{background:var(--gold);color:#111}
+@media(max-width:700px){.figs{grid-template-columns:1fr 1fr}}
+</style>
+<section id="cisla">
+<h2>Nejnabitější rok, jaký jsme měli</h2>
+<div class="figs"><div><b class="n">25</b>vystoupení, loni 18</div><div><b class="n">15</b>zkoušek, loni 5 zkušebních dnů</div><div><b class="n">13</b>měst a obcí</div><div><b class="n">8</b>vystoupení jen v říjnu</div></div>
+<div class="years" id="years"></div>
+<p class="small soft">Celkem 102 vystoupení od roku 2020. Sté bylo 24. října v Kongresovém centru Zlín na turné s Kristiánem Šebkem. Počty jsou ověřené podle tabulky kapely, kalendáře a zápisů ze schůzí. Proti tabulce přibyl Mikulášský jarmark ve Fryštáku 2024 a druhé vystoupení v Brně 11. října.</p>
+</section>
+
+<style>
+.mon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:150px}
+.mon button{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;border:0;padding:0;border-radius:6px;font-size:15px}
+.mon button i{width:100%;background:#fff;border-radius:5px 5px 0 0;min-height:3px}
+.mon button[aria-pressed=true]{background:none;color:var(--gold)}.mon button[aria-pressed=true] i{background:var(--gold)}
+.gigs{columns:3 300px;column-gap:36px;min-height:340px}
+.gig{break-inside:avoid;display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);line-height:1.3}
+.gig b{white-space:nowrap}.gig span span{color:var(--soft);display:block;font-size:16px}
+.dark button[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}
+</style>
+<section id="koncerty" class="dark">
+<h2>Od oslavy v Malenovicích po Městské divadlo</h2>
+<div class="row" id="filt"></div>
+<div class="mon" id="mon" aria-label="Vystoupení podle měsíců"></div>
+<div class="gigs" id="gigs" aria-live="polite"></div>
+</section>
+
+<style>
+.mom{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:center}
+.mom img{width:100%;max-height:78svh;object-fit:contain;object-position:left}
+.mom ul{list-style:none;margin:0;padding:0}.mom li{padding:18px 0;border-top:2px solid var(--line)}.mom li p{margin-top:6px}
+@media(max-width:760px){.mom{grid-template-columns:1fr}.mom img{max-height:none}}
+</style>
+<section id="momenty">
+<h2>Čtyři chvíle, které stojí za připomenutí</h2>
+<div class="mom"><img src="poster.jpg" alt="Plakát letního koncertu na Lovce 31. července 2026">
+<ul><li><h3>Praha s Ivanem Mládkem</h3><p>9. dubna jsme hráli na jeho vernisáži v Galerii Portheimka. Druhý den následoval busking na Václavském náměstí a na Andělu.</p></li>
+<li><h3>Vlastní koncert na Lovce</h3><p>31. července večer s hosty a novými skladbami, třeba Ice Cream, My Gal Sal nebo Škoda lásky. Předcházelo mu pět zkoušek.</p></li>
+<li><h3>Turné a sté vystoupení</h3><p>S Kristiánem Šebkem a Slawinski Orchestra třikrát v brněnském Sono centru, pak ve Zlíně a v Plzni. Zlínský koncert 24. října byl náš stý.</p></li>
+<li><h3>Městské divadlo Zlín</h3><p>Rok jsme uzavřeli 20. prosince na oslavě 80 let SDOM.</p></li></ul></div>
+</section>
+
+<style>
+#penize{background:light-dark(#f3f3f3,#1f1f1f)}#penize>.row{justify-content:center;gap:26px;flex-direction:column}
+.mon3{display:grid;gap:9px}.mon3 .yr{grid-template-columns:56px minmax(0,1fr)}.mon3 i{background:light-dark(#fff,#363636);white-space:nowrap;min-width:130px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.li{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:6px 0;border-top:1px solid light-dark(#d4d4d4,#414141);line-height:1.25;min-height:40px}
+.li>:last-child{white-space:nowrap;font-weight:600;text-align:right}
+.li input{width:130px;height:44px;text-align:right;border:2px solid var(--gold);border-radius:6px;background:var(--bg);padding:0 10px;font-size:17px}
+.sum{font-size:23px;border-top:3px solid var(--ink);margin-top:4px;padding-top:12px}
+.warn{color:var(--red);font-weight:600}
+.fees{columns:3 330px;column-gap:36px}.fees .li{break-inside:avoid;font-size:16px}
+@media(max-width:760px){.fees{columns:1}}
+</style>
+<section id="penize">
+<div class="row"><h2 id="mh">Hospodaření</h2><button id="edit" aria-pressed="false">Upravit částky</button></div>
+<div class="mon3" id="inc"></div>
+<h3>Honoráře za jednotlivá vystoupení 2026</h3><p class="small soft" id="feeinfo"></p><div class="fees" id="fees"></div>
+<p class="small soft">Roky 2022 a 2023 jsou ze zápisů, od roku 2024 podle výpisů z účtu a roku vystoupení. V roce 2023 chybí částky za busking, jednu svatbu a jednu oslavu. Rok 2024 zahrnuje i 14 000 Kč, které přes účet nešly. U akcí v Čiperově vile, v Praze a v Kostelci neměla platba poznámku, jsou přiřazené podle data.</p>
+<p class="small soft" id="save" role="status"></p>
+</section>
+
+<style>
+#vydaje table{width:100%;border-collapse:collapse;font-size:18px}#vydaje th,#vydaje td{padding:4px 0 4px 14px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+#vydaje th:first-child,#vydaje td:first-child{text-align:left;padding-left:0;white-space:normal}#vydaje thead th{border:0;font-weight:700}
+#vydaje .y{font-weight:700}#vydaje .t td{border-top:3px solid var(--ink);font-weight:700}#vydaje .o td{color:var(--red);font-weight:600}
+@media(max-width:600px){#vydaje table{font-size:14px}#vydaje th,#vydaje td{padding-left:8px}}
+</style>
+<section id="vydaje">
+<h2>Šest z deseti utracených korun šlo letos členům</h2>
+<table id="out"><thead><tr><th>Podle data platby</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody></tbody></table>
+<p class="small soft">Honoráře za rok 2026 zahrnují i 16 000 Kč za dvě vystoupení z prosince 2025. Do zůstatku jsou započítané i platby, které teprve přijdou: 20 000 Kč za Hvozdenské hody a 20 000 Kč za SDOM. Hody se nepočítají do vystoupení ani do tržeb.</p>
+</section>
+
+<style>
+.tasks{columns:2;column-gap:56px}.tasks label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--line);break-inside:avoid;cursor:pointer;line-height:1.35}
+.tasks input{width:26px;height:26px;margin:0;accent-color:var(--gold)}
+@media(max-width:760px){.tasks{columns:1}}
+</style>
+<section id="ukoly">
+<h2 id="th">Co jsme si slíbili a jak to dopadlo</h2>
+<div class="tasks" id="tasks"></div>
+<p class="small soft">Stav podle zápisu ze srpna 2026, u Zelenáčovy Šopy a videa z Lovky podle webu. Co je hotové, můžete rovnou odškrtnout.</p>
+</section>
+
+<style>
+#rok2027{background:linear-gradient(#0a0a0acc,#0a0a0acc),url(stage.jpg) 50% 25%/cover;color:#fff;--soft:#dcdcdc;--line:#ffffff59}
+.nx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:0 36px}
+.nx div{border-top:2px solid var(--line);padding:14px 0 20px}.nx b{font-size:30px;display:block;color:var(--gold)}.nx span{color:var(--soft);display:block}
+</style>
+<section id="rok2027">
+<h2>Na rok 2027 máme sedm potvrzených akcí a jeden band camp</h2>
+<div class="nx" id="next"></div>
+</section>
+
+<style>
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px}
+.dec textarea{display:block;width:100%;min-height:74px;margin-top:10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 12px;resize:vertical;font-size:17px}
+.dec label p{margin-top:4px}
+@media(max-width:760px){.dec{grid-template-columns:1fr}}
+</style>
+<section id="rozhodnuti">
+<h2>Na čem se dnes potřebujeme domluvit</h2>
+<div class="dec" id="dec"></div>
+<div class="row"><button id="copy">Zkopírovat zápis</button><span class="small soft" id="cop" role="status"></span></div>
+</section>
+
+<style>
+nav{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:14px;display:flex;gap:6px;align-items:center;background:#0c0c0c;color:#fff;border:1px solid #6b6b6b;border-radius:10px;padding:5px;z-index:5;font-size:15px}
+nav button{border:0;padding:0 14px;min-width:44px}nav button:hover{background:#ffffff26}nav span{min-width:44px;text-align:center}
+</style>
+<nav aria-label="Ovládání prezentace"><button id="prev" aria-label="Předchozí část">←</button><span id="pos">1 / 9</span><button id="nxt" aria-label="Další část">→</button><button id="full">Celá obrazovka</button></nav>
+
+<script>
+{
+const $=i=>document.getElementById(i),NB='\u00a0',kc=n=>Math.round(n).toLocaleString('cs-CZ').replace(/\s/g,NB)+NB+'Kč';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// jednopísmenné předložky a spojky nikdy na konci řádku
+const nb=s=>s.replace(/(^|[\s(\u00a0])([vkszouaiVKSZOUAI]) /g,'$1$2'+NB).replace(/(\d)\. (?=\S)/g,'$1.'+NB);
+function fix(r){const w=document.createTreeWalker(r,4);while(w.nextNode()){const n=w.currentNode;if(/SCRIPT|STYLE|TEXTAREA/.test(n.parentNode.nodeName))continue;const v=nb(n.data);if(v!==n.data)n.data=v}}
+// id, měsíc, den, název, místo, druh (v veřejné, s soukromé a firemní, t turné), honorář z kalendáře
+const G=[['g1',1,31,'Oslava','Malenovice, Pod Hradem','s',6000],['g2',3,20,'Oslava 4× 50','Zlín, zdravotnická škola','s',16000],['g3',4,9,'Vernisáž Ivana Mládka','Praha, Galerie Portheimka','v',15000],['g4',4,10,'Busking','Praha, Václavák a Anděl','v'],['g5',4,25,'Chutě Zlínského kraje','Zlín, Čiperova vila','v',15000],['g6',4,25,'Svatba','Slušovice, Restaurace Sud','s',15000],['g7',5,8,'Oslava','Kostelec, U Staňků','s',12000],['g8',5,9,'Otevírání pramenů','Luhačovice','v',15000],['g9',6,4,'Concours d’Elegance','Zlín, Čiperova vila','s',15000],['g10',6,7,'Firemní akce AWL','Otrokovice, Lanáček','s',16000],['g11',6,27,'Festival Zlín žije','Zlín, Pod Kaštany','v',21000],['g12',7,26,'Pomáhejme společně','Lukov, benefice','v',0],['g13',7,31,'Letní koncert ZSB','Hvozdná, Lovka','v',39000],['g14',8,9,'Hospůdka Na Moštárně','Neubuz','v',0],['g15',8,16,'Kvasická pouť','Kvasice, zámecký park','v',18000],['g16',8,29,'Festival FEDO','Zlín, park Komenského','v',12000],['g17',10,4,'115 let kostela','Trnava','v',17000],['g18',10,11,'Turné, odpoledne','Brno, Sono centrum','t',63000],['g19',10,11,'Turné, večer','Brno, Sono centrum','t',0],['g20',10,12,'Turné','Brno, Sono centrum','t',0],['g21',10,17,'Všesvatský jarmark','Rožnov pod Radhoštěm','v',20000],['g22',10,23,'Zasedání zastupitelstva','Hvozdná, divadlo','v',9000],['g23',10,24,'Turné','Zlín, Kongresové centrum','t',20000],['g24',10,25,'Turné','Plzeň, Parkhotel','t',32000],['g25',12,20,'80 let SDOM','Městské divadlo Zlín','v',20000]];
+const Y=[[2020,7],[2021,4],[2022,15],[2023,16],[2024,17],[2025,18],[2026,25]];
+$('years').innerHTML=Y.map(([y,n])=>`<div class="yr ${y==2026?'now':''}">${y}<i style="width:${n/25*100}%">${n}</i></div>`).join('');
+
+const F=[['','Všechna'],['v','Veřejná'],['s','Soukromá a firemní'],['t','Turné']],M=['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'];let kind='',month=0;
+$('filt').innerHTML=F.map(([k,l])=>`<button data-k="${k}">${l} ${G.filter(g=>!k||g[5]==k).length}</button>`).join('');
+$('mon').innerHTML=M.map((m,i)=>`<button data-m="${i+1}"><b></b><i></i>${m}</button>`).join('');
+function gigs(){
+ const a=G.filter(g=>!kind||g[5]==kind);
+ for(const b of $('filt').children)b.setAttribute('aria-pressed',b.dataset.k==kind);
+ for(const b of $('mon').children){const n=a.filter(g=>g[1]==b.dataset.m).length;b.setAttribute('aria-pressed',b.dataset.m==month);b.firstChild.textContent=n||'';b.children[1].style.height=n*11+'px';b.setAttribute('aria-label',M[b.dataset.m-1]+': '+n)}
+ const r=a.filter(g=>!month||g[1]==month);
+ $('gigs').innerHTML=r.map(g=>`<div class="gig"><b>${g[2]}. ${g[1]}.</b><span>${g[3]}<span>${g[4]}</span></span></div>`).join('')||'<p>V tomto měsíci nic takového nebylo.</p>';fix($('gigs'));
+}
+$('filt').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;month=0;gigs()}};
+$('mon').onclick=e=>{const b=e.target.closest('button');if(b){month=month==b.dataset.m?0:+b.dataset.m;gigs()}};
+
+// uložené hodnoty: databáze stránky, záloha v prohlížeči
+const KEY='zsb-schuze-2026';let S={},db=null,editing=false;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const T={},Q={};
+function put(k,v){S[k]=v;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
+ clearTimeout(T[k]);T[k]=setTimeout(()=>{delete T[k];if(!db)return say('Uloženo jen v tomto prohlížeči.');Q[k]=(Q[k]||Promise.resolve()).then(()=>db.doc('zapis/'+k).set({v:S[k]})).then(()=>say('Uloženo.'),()=>say('Uložení se nepovedlo, hodnota zůstává v tomto prohlížeči.'))},600)}
+function say(t){$('save').textContent=t;$('cop').textContent=t}
+const num=s=>{s=String(s).replace(/[^\d]/g,'');return s?+s:null};
+const NOTE={g13:'39'+NB+'000'+NB+'Kč i s Neubuzí',g14:'v částce za Lovku',g18:'63'+NB+'000'+NB+'Kč za 3× Brno',g19:'v částce za Brno',g20:'v částce za Brno',g12:'bez honoráře',g4:'není na účtu',g25:'20'+NB+'000'+NB+'Kč, čeká na platbu'};
+const fee=g=>g[0] in S?S[g[0]]:(g[6]??null);
+const cell=(k,v,l)=>editing?`<input id="i-${k}" data-k="${k}" inputmode="numeric" aria-label="${l}" placeholder="Kč" value="${v??''}">`:`<span>${v==null?'doplnit':kc(v)}</span>`;
+function totals(){
+ const inc=G.reduce((s,g)=>s+(fee(g)||0),0),miss=G.filter(g=>fee(g)==null).length,_=0;
+ const max=Math.max(inc,177500);
+ $('inc').innerHTML=[[2022,59100],[2023,81000],[2024,124400],[2025,177500],[2026,inc]].map(([y,n])=>`<div class="yr ${y==2026?'now':''}">${y}<i style="width:${n/max*100}%">${kc(n)}</i></div>`).join('');
+ $('mh').textContent='Koncerty letos vynesly '+kc(inc);
+ $('feeinfo').textContent=miss?'Z toho 376 000 Kč už přišlo na účet. Za SDOM ještě přijde 20 000 Kč. Busking v Praze honorář evidovaný nemá.':'Honoráře máme u všech 25 vystoupení.';
+ fix($('penize'));
+}
+function money(){
+ $('fees').innerHTML=G.map(g=>`<div class="li"><span>${g[2]}. ${g[1]}. ${g[3]}</span>${!editing&&NOTE[g[0]]&&!(g[0] in S)?`<span>${NOTE[g[0]]}</span>`:cell(g[0],fee(g),'Honorář '+g[3])}</div>`).join('');
+ totals();
+}
+const V=[['Příjmy na účet',110400,166500,387000,'y'],['Příjmy mimo účet nebo na cestě',14000,0,20000,'y'],['Honoráře členům',71300,80900,241600],['Záskoky a hosté',2000,5000,23500],['Hvozdenské hody',0,0,20000],['Cestovné',700,5250,25505],['Útrata a doprava dohromady',1340,2000,9350],['Ozvučení',12800,8000,18500],['Technika a nástroje',0,44573,14107],['Nahrávání',0,16500,0],['Web a propagace',4851,2716,2294],['Společné výdaje',1400,9930,18783],['Odměna manažera za letní koncert',0,3000,0],['Daň a odvody',0,0,13720],['Zatím nezařazené',4339,4920,4500,'o'],['Výdaje celkem',98730,182789,391859,'t'],['Na účtu na konci roku, letos dnes',37701,21412,16553],['Ještě přijde za Hody a SDOM',0,0,40000],['Zůstatek celkem',37701,21412,56553,'t']];
+$('out').tBodies[0].innerHTML=V.map(([l,a,b,c,k])=>`<tr class="${k||''}"><td>${l}</td>${[a,b,c].map(n=>`<td>${n?n.toLocaleString('cs-CZ').replace(/\s/g,NB):'–'}</td>`).join('')}</tr>`).join('');
+$('edit').onclick=()=>{editing=!editing;$('edit').setAttribute('aria-pressed',editing);$('edit').textContent=editing?'Hotovo':'Upravit částky';money()};
+$('penize').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){put(k,num(e.target.value));totals()}});
+
+const U=[['u1','Oslovit Zelenáčovu Šopu, hrajeme 28. ledna',1],['u2','Spolupráce s Ivanem Mládkem',1],['u3','Letní koncert na Lovce',1],['u4','Zdražit vystoupení o dva tisíce',1],['u5','Mikrofony, konektory a rack na techniku',1],['u6','Banjo pro Štěpána',1],['u7','Vydat EP na Spotify a Apple Music',1],['u8','Společné úložiště na Google Disku',1],['u9','Medailonky členů na web',1],['u10','Video z Lovky',1],['u11','Trička a další merch',0],['u12','Pravidelný obsah na Instagram',0],['u13','Rozdělit mluvené slovo a dopsat scénář, ať to neleží na Davidovi',0],['u14','Setlist na hodinu a na dvě hodiny',0],['u15','Jednotné oblečení',0],['u16','Vánoční píseň do repertoáru',0],['u17','Zájezd do zahraničí',0],['u18','Busking ve Zlíně, Olomouci, Kroměříži a Brně',0]];
+$('tasks').innerHTML=U.map(([k,l])=>`<label><input type="checkbox" id="${k}"><span>${l}</span></label>`).join('');
+function tasks(){let n=0;for(const[k,,d]of U){const v=k in S?S[k]:!!d;$(k).checked=v;n+=v}$('th').textContent=nb(`Z ${U.length} úkolů máme ${n} hotových`)}
+$('tasks').onchange=e=>{put(e.target.id,e.target.checked);tasks()};
+
+$('next').innerHTML=[['16. 1.','15. Farní ples','Slušovice, Nová Sokolovna'],['28. 1.','Koncert v Zelenáčově Šopě','Zlín'],['12.–14. 2.','Záhumení Band Camp','společný víkend'],['28. 3.','Koncert v hotelu Ogar','Pozlovice'],['8. 5.','Otevírání pramenů','Luhačovice'],['5. 6.','Šumný Šumperk','Šumperk'],['8. 8.','Hospůdka Na Moštárně','Neubuz'],['5. 9.','Kloboukový den','Luhačovice']].map(([d,a,m])=>`<div><b class="n">${d}</b>${a}<span>${m}</span></div>`).join('');
+
+const D=[['d1','Nový web kapely','Kdo dodá texty a nahrávky, souhlas se jmény a fotkami, rozpočet.'],['d2','Ceník na rok 2027','Teď platí 15, 17 a 20 tisíc za jednu až tři hodiny, ozvučení 5 tisíc navíc.'],['d3','Sociální sítě','Kdo bude mít Instagram na starosti a jak často budeme přidávat.'],['d4','Repertoár a band camp','Nové skladby, setlisty a program únorového víkendu.'],['d5','Trička a oblečení','Uděláme je, nebo to škrtneme?'],['d6','Další body','Cokoli od členů kapely.']];
+$('dec').innerHTML=D.map(([k,h,p])=>`<label for="${k}"><h3>${h}</h3><p class="soft">${p}</p><textarea id="${k}" placeholder="Na čem jsme se domluvili"></textarea></label>`).join('');
+function notes(){for(const[k]of D)if(document.activeElement!==$(k))$(k).value=S[k]||''}
+$('dec').oninput=e=>put(e.target.id,e.target.value);
+$('copy').onclick=()=>{const t='Zápis z výroční schůze ZSB, 26. 12. 2026\n\n'+D.map(([k,h])=>h+'\n'+(S[k]||'–')).join('\n\n');navigator.clipboard.writeText(t).then(()=>say('Zápis je ve schránce.'),()=>say('Kopírování prohlížeč nepovolil.'))};
+
+const sec=[...document.querySelectorAll('section')];let cur=0;
+const go=i=>sec[Math.max(0,Math.min(sec.length-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+function where(){cur=0;sec.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)cur=i});$('pos').textContent=cur+1+' / '+sec.length}
+addEventListener('scroll',where,{passive:true});$('prev').onclick=()=>go(cur-1);$('nxt').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.nodeName)&&e.target.type!='checkbox')return;const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(cur+d)}});
+$('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch?.(()=>{})};
+
+const all=()=>{const a=document.activeElement;if(!(editing&&a?.dataset?.k))money();tasks();notes()};
+gigs();all();fix(document.body);where();
+(async()=>{try{db=await window.claude?.use?.('db')||null;if(!db)return;
+ db.collection('zapis').onSnapshot(s=>{for(const d of s.docs)if(!(d.id in T))S[d.id]=d.data().v;all()},()=>say('Uložené hodnoty se nepodařilo načíst.'))}catch{db=null}})();
+}
+</script></body></html>
