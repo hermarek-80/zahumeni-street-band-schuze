@@ -95,60 +95,6 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 </section>
 
 <style>
-#galerie{padding-inline:0;gap:clamp(20px,3.4vh,36px)}#galerie>*{max-width:none}
-.gal{display:flex;flex-wrap:wrap;gap:6px}
-.gal button{flex:var(--a) 1 calc(var(--a)*300px);aspect-ratio:var(--a);border:0;border-radius:0;padding:0;overflow:hidden;min-height:0;cursor:zoom-in}
-.gal button:first-child{flex-basis:100%}
-.gal img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.gal button:hover img{transform:scale(1.04)}.gal button:focus-visible{outline-offset:-4px}
-.more{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:4px 16px 0;margin-inline:auto}
-@media(max-width:760px){.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:4px}.gal button{aspect-ratio:1}.gal .w{grid-column:1/-1;aspect-ratio:16/10}.gal img{object-position:50% 38%}
-.more{flex-direction:column;align-items:stretch}.more .btn{justify-content:center}}
-#big{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0c0c0c;color:#fff}
-#big[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}#big img{width:100%;height:100%;object-fit:contain}
-#big .row{justify-content:center;padding:12px 16px}#big p{flex:0 1 560px;text-align:center}#big button{border-color:#6b6b6b}
-</style>
-<section id="galerie" class="dark">
-<h2>Rok 2026 ve fotkách</h2>
-<div class="gal" id="gal">
-<button type="button" class="w" style="--a:2.030" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="parta.jpg" width="2000" height="985" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna"></button>
-<button type="button" style="--a:0.749" aria-label="Zvětšit: Busking v Praze, Nové Město, 10. dubna"><img src="praha2.jpg" width="650" height="868" alt="Busking v Praze, Nové Město, 10. dubna" loading=lazy></button>
-<button type="button" class="w" style="--a:1.342" aria-label="Zvětšit: Společná fotka v galerii, duben"><img src="galerie.jpg" width="1068" height="796" alt="Společná fotka v galerii, duben" loading=lazy></button>
-<button type="button" style="--a:0.749" aria-label="Zvětšit: Busking v Praze, 10. dubna"><img src="praha1.jpg" width="650" height="868" alt="Busking v Praze, 10. dubna" loading=lazy></button>
-<button type="button" style="--a:0.784" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="megafon.jpg" width="1000" height="1275" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
-<button type="button" class="w" style="--a:1.511" aria-label="Zvětšit: Otevírání pramenů, průvod v Luhačovicích"><img src="luha2.jpg" width="1068" height="707" alt="Otevírání pramenů, průvod v Luhačovicích" loading=lazy></button>
-<button type="button" style="--a:0.749" aria-label="Zvětšit: Oslava v Kostelci, 8. května"><img src="kostelec2.jpg" width="650" height="868" alt="Oslava v Kostelci, 8. května" loading=lazy></button>
-<button type="button" style="--a:1.501" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="kapela.jpg" width="1400" height="933" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
-<button type="button" style="--a:0.952" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="harmonika.jpg" width="900" height="945" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
-<button type="button" style="--a:1.502" aria-label="Zvětšit: Festival Zlín žije, Pod Kaštany"><img src="banjo.jpg" width="1400" height="932" alt="Festival Zlín žije, Pod Kaštany" loading=lazy></button>
-<button type="button" style="--a:0.749" aria-label="Zvětšit: Busking na Václavském náměstí, 10. dubna"><img src="praha3.jpg" width="650" height="868" alt="Busking na Václavském náměstí, 10. dubna" loading=lazy></button>
-<button type="button" style="--a:0.749" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Plzeň, 25. října"><img src="plzen1.jpg" width="650" height="868" alt="Turné s Kristiánem Šebkem, Plzeň, 25. října" loading=lazy></button>
-<button type="button" style="--a:0.855" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="trumpeta.jpg" width="900" height="1053" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
-<button type="button" class="w" style="--a:1.342" aria-label="Zvětšit: Firemní akce AWL, Otrokovice, 7. června"><img src="otrokovice.jpg" width="1068" height="796" alt="Firemní akce AWL, Otrokovice, 7. června" loading=lazy></button>
-<button type="button" style="--a:1.501" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="zpevak.jpg" width="1400" height="933" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
-<button type="button" style="--a:0.787" aria-label="Zvětšit: Zákulisí turné, Sono centrum Brno, 11. října"><img src="chodba.jpg" width="650" height="826" alt="Zákulisí turné, Sono centrum Brno, 11. října" loading=lazy></button>
-<button type="button" class="w" style="--a:1.014" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="opona.jpg" width="1500" height="1479" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
-<button type="button" style="--a:1.502" aria-label="Zvětšit: Festival Zlín žije, Pod Kaštany"><img src="david2.jpg" width="1400" height="932" alt="Festival Zlín žije, Pod Kaštany" loading=lazy></button>
-<button type="button" style="--a:0.926" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="suzafon2.jpg" width="900" height="972" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
-<button type="button" style="--a:1.501" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="host.jpg" width="1400" height="933" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
-<button type="button" style="--a:0.749" aria-label="Zvětšit: Otevírání pramenů, Luhačovice, 9. května"><img src="luha1.jpg" width="650" height="868" alt="Otevírání pramenů, Luhačovice, 9. května" loading=lazy></button>
-<button type="button" class="w" style="--a:2.057" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="fedo.jpg" width="1600" height="778" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna" loading=lazy></button>
-<button type="button" style="--a:0.952" aria-label="Zvětšit: Zákulisí turné, Sono centrum Brno"><img src="foyer.jpg" width="1300" height="1365" alt="Zákulisí turné, Sono centrum Brno" loading=lazy></button>
-<button type="button" class="w" style="--a:1.342" aria-label="Zvětšit: Zvuková zkouška v Sono centru, 11. října"><img src="zkouska.jpg" width="1068" height="796" alt="Zvuková zkouška v Sono centru, 11. října" loading=lazy></button>
-<button type="button" style="--a:0.559" aria-label="Zvětšit: Před plzeňským pivovarem, 25. října"><img src="plzen2.jpg" width="485" height="868" alt="Před plzeňským pivovarem, 25. října" loading=lazy></button>
-<button type="button" style="--a:1.501" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="moderator.jpg" width="1400" height="933" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
-<button type="button" style="--a:0.813" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="bubenik.jpg" width="900" height="1107" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
-<button type="button" style="--a:1.501" aria-label="Zvětšit: Poděkování na konci koncertu na Lovce"><img src="kytka.jpg" width="1400" height="933" alt="Poděkování na konci koncertu na Lovce" loading=lazy></button>
-<button type="button" style="--a:0.749" aria-label="Zvětšit: Oslava v Kostelci, 8. května"><img src="kostelec1.jpg" width="650" height="868" alt="Oslava v Kostelci, 8. května" loading=lazy></button>
-<button type="button" style="--a:1.503" aria-label="Zvětšit: Festival Zlín žije, Pod Kaštany"><img src="zivy.jpg" width="1500" height="998" alt="Festival Zlín žije, Pod Kaštany" loading=lazy></button>
-<button type="button" style="--a:1.502" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="klavir.jpg" width="1200" height="799" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna" loading=lazy></button>
-<button type="button" class="w" style="--a:1.500" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="david.jpg" width="1600" height="1067" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
-</div>
-<p class="more"><a class="btn" href="https://drive.google.com/drive/folders/1tt3vbTd5cUHd2hqiKr2hhnVX7rE5Vuu0?usp=sharing" target="_blank" rel="noopener">Více fotek na Google Disku</a> <a class="btn" href="https://photos.icloud.com/shared/album/086AGxpvZbWwXoxHDNzudNqTA" target="_blank" rel="noopener">Více fotek na iCloudu</a></p>
-</section>
-<dialog id="big" aria-label="Fotka v plné velikosti"><img alt=""><div class="row"><button type="button" data-d="-1" aria-label="Předchozí fotka">←</button><p></p><button type="button" data-d="1" aria-label="Další fotka">→</button><button type="button" data-d="0">Zavřít</button></div></dialog>
-
-<style>
 #penize{background:light-dark(#f3f3f3,#1f1f1f)}#penize>.row{justify-content:center;gap:26px;flex-direction:column}
 .mon3{display:grid;gap:9px}.mon3 .yr{grid-template-columns:56px minmax(0,1fr)}.mon3 i{background:light-dark(#fff,#363636);white-space:nowrap;min-width:130px}
 .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
@@ -205,6 +151,60 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <tr class="t"><td>Celkem</td><td>268 100</td><td>25 505</td><td class="y">293 605</td></tr>
 </tbody></table>
 </section>
+
+<style>
+#galerie{padding-inline:0;gap:clamp(20px,3.4vh,36px)}#galerie>*{max-width:none}
+.gal{display:flex;flex-wrap:wrap;gap:6px}
+.gal button{flex:var(--a) 1 calc(var(--a)*300px);aspect-ratio:var(--a);border:0;border-radius:0;padding:0;overflow:hidden;min-height:0;cursor:zoom-in}
+.gal button:first-child{flex-basis:100%}
+.gal img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal button:hover img{transform:scale(1.04)}.gal button:focus-visible{outline-offset:-4px}
+.more{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:4px 16px 0;margin-inline:auto}
+@media(max-width:760px){.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:4px}.gal button{aspect-ratio:1}.gal .w{grid-column:1/-1;aspect-ratio:16/10}.gal img{object-position:50% 38%}
+.more{flex-direction:column;align-items:stretch}.more .btn{justify-content:center}}
+#big{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0c0c0c;color:#fff}
+#big[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}#big img{width:100%;height:100%;object-fit:contain}
+#big .row{justify-content:center;padding:12px 16px}#big p{flex:0 1 560px;text-align:center}#big button{border-color:#6b6b6b}
+</style>
+<section id="galerie" class="dark">
+<h2>Rok 2026 ve fotkách</h2>
+<div class="gal" id="gal">
+<button type="button" class="w" style="--a:2.030" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="parta.jpg" width="2000" height="985" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna"></button>
+<button type="button" style="--a:0.749" aria-label="Zvětšit: Busking v Praze, Nové Město, 10. dubna"><img src="praha2.jpg" width="650" height="868" alt="Busking v Praze, Nové Město, 10. dubna" loading=lazy></button>
+<button type="button" class="w" style="--a:1.342" aria-label="Zvětšit: Společná fotka v galerii, duben"><img src="galerie.jpg" width="1068" height="796" alt="Společná fotka v galerii, duben" loading=lazy></button>
+<button type="button" style="--a:0.749" aria-label="Zvětšit: Busking v Praze, 10. dubna"><img src="praha1.jpg" width="650" height="868" alt="Busking v Praze, 10. dubna" loading=lazy></button>
+<button type="button" style="--a:0.784" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="megafon.jpg" width="1000" height="1275" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
+<button type="button" class="w" style="--a:1.511" aria-label="Zvětšit: Otevírání pramenů, průvod v Luhačovicích"><img src="luha2.jpg" width="1068" height="707" alt="Otevírání pramenů, průvod v Luhačovicích" loading=lazy></button>
+<button type="button" style="--a:0.749" aria-label="Zvětšit: Oslava v Kostelci, 8. května"><img src="kostelec2.jpg" width="650" height="868" alt="Oslava v Kostelci, 8. května" loading=lazy></button>
+<button type="button" style="--a:1.501" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="kapela.jpg" width="1400" height="933" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
+<button type="button" style="--a:0.952" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="harmonika.jpg" width="900" height="945" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
+<button type="button" style="--a:1.502" aria-label="Zvětšit: Festival Zlín žije, Pod Kaštany"><img src="banjo.jpg" width="1400" height="932" alt="Festival Zlín žije, Pod Kaštany" loading=lazy></button>
+<button type="button" style="--a:0.749" aria-label="Zvětšit: Busking na Václavském náměstí, 10. dubna"><img src="praha3.jpg" width="650" height="868" alt="Busking na Václavském náměstí, 10. dubna" loading=lazy></button>
+<button type="button" style="--a:0.749" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Plzeň, 25. října"><img src="plzen1.jpg" width="650" height="868" alt="Turné s Kristiánem Šebkem, Plzeň, 25. října" loading=lazy></button>
+<button type="button" style="--a:0.855" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="trumpeta.jpg" width="900" height="1053" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
+<button type="button" class="w" style="--a:1.342" aria-label="Zvětšit: Firemní akce AWL, Otrokovice, 7. června"><img src="otrokovice.jpg" width="1068" height="796" alt="Firemní akce AWL, Otrokovice, 7. června" loading=lazy></button>
+<button type="button" style="--a:1.501" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="zpevak.jpg" width="1400" height="933" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
+<button type="button" style="--a:0.787" aria-label="Zvětšit: Zákulisí turné, Sono centrum Brno, 11. října"><img src="chodba.jpg" width="650" height="826" alt="Zákulisí turné, Sono centrum Brno, 11. října" loading=lazy></button>
+<button type="button" class="w" style="--a:1.014" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="opona.jpg" width="1500" height="1479" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
+<button type="button" style="--a:1.502" aria-label="Zvětšit: Festival Zlín žije, Pod Kaštany"><img src="david2.jpg" width="1400" height="932" alt="Festival Zlín žije, Pod Kaštany" loading=lazy></button>
+<button type="button" style="--a:0.926" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="suzafon2.jpg" width="900" height="972" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
+<button type="button" style="--a:1.501" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="host.jpg" width="1400" height="933" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
+<button type="button" style="--a:0.749" aria-label="Zvětšit: Otevírání pramenů, Luhačovice, 9. května"><img src="luha1.jpg" width="650" height="868" alt="Otevírání pramenů, Luhačovice, 9. května" loading=lazy></button>
+<button type="button" class="w" style="--a:2.057" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="fedo.jpg" width="1600" height="778" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna" loading=lazy></button>
+<button type="button" style="--a:0.952" aria-label="Zvětšit: Zákulisí turné, Sono centrum Brno"><img src="foyer.jpg" width="1300" height="1365" alt="Zákulisí turné, Sono centrum Brno" loading=lazy></button>
+<button type="button" class="w" style="--a:1.342" aria-label="Zvětšit: Zvuková zkouška v Sono centru, 11. října"><img src="zkouska.jpg" width="1068" height="796" alt="Zvuková zkouška v Sono centru, 11. října" loading=lazy></button>
+<button type="button" style="--a:0.559" aria-label="Zvětšit: Před plzeňským pivovarem, 25. října"><img src="plzen2.jpg" width="485" height="868" alt="Před plzeňským pivovarem, 25. října" loading=lazy></button>
+<button type="button" style="--a:1.501" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="moderator.jpg" width="1400" height="933" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
+<button type="button" style="--a:0.813" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="bubenik.jpg" width="900" height="1107" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
+<button type="button" style="--a:1.501" aria-label="Zvětšit: Poděkování na konci koncertu na Lovce"><img src="kytka.jpg" width="1400" height="933" alt="Poděkování na konci koncertu na Lovce" loading=lazy></button>
+<button type="button" style="--a:0.749" aria-label="Zvětšit: Oslava v Kostelci, 8. května"><img src="kostelec1.jpg" width="650" height="868" alt="Oslava v Kostelci, 8. května" loading=lazy></button>
+<button type="button" style="--a:1.503" aria-label="Zvětšit: Festival Zlín žije, Pod Kaštany"><img src="zivy.jpg" width="1500" height="998" alt="Festival Zlín žije, Pod Kaštany" loading=lazy></button>
+<button type="button" style="--a:1.502" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="klavir.jpg" width="1200" height="799" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna" loading=lazy></button>
+<button type="button" class="w" style="--a:1.500" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="david.jpg" width="1600" height="1067" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
+</div>
+<p class="more"><a class="btn" href="https://drive.google.com/drive/folders/1tt3vbTd5cUHd2hqiKr2hhnVX7rE5Vuu0?usp=sharing" target="_blank" rel="noopener">Více fotek na Google Disku</a> <a class="btn" href="https://photos.icloud.com/shared/album/086AGxpvZbWwXoxHDNzudNqTA" target="_blank" rel="noopener">Více fotek na iCloudu</a></p>
+</section>
+<dialog id="big" aria-label="Fotka v plné velikosti"><img alt=""><div class="row"><button type="button" data-d="-1" aria-label="Předchozí fotka">←</button><p></p><button type="button" data-d="1" aria-label="Další fotka">→</button><button type="button" data-d="0">Zavřít</button></div></dialog>
 
 <style>
 .tasks{columns:2;column-gap:40px}.tasks label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--line);break-inside:avoid;cursor:pointer;line-height:1.35}
