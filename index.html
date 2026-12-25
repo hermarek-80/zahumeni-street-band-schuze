@@ -127,8 +127,6 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <div class="row"><h2 id="mh">Hospodaření</h2><button id="edit" aria-pressed="false">Upravit částky</button></div>
 <div class="mon3" id="inc"></div>
 <h3>Honoráře za jednotlivá vystoupení 2026</h3><p class="small soft" id="feeinfo"></p><div class="fees" id="fees"></div>
-<p class="small soft">Roky 2022 a 2023 jsou ze zápisů, od roku 2024 podle výpisů z účtu a roku vystoupení. V roce 2023 chybí částky za busking, jednu svatbu a jednu oslavu. Rok 2024 zahrnuje i 14 000 Kč, které přes účet nešly. U akcí v Čiperově vile, v Praze a v Kostelci neměla platba poznámku, jsou přiřazené podle data.</p>
-<p class="small soft" id="save" role="status"></p>
 </section>
 
 <style>
@@ -212,7 +210,7 @@ const KEY='zsb-schuze-2026';let S={},db=null,editing=false;try{S=JSON.parse(loca
 const T={},Q={};
 function put(k,v){S[k]=v;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
  clearTimeout(T[k]);T[k]=setTimeout(()=>{delete T[k];if(!db)return say('Uloženo jen v tomto prohlížeči.');Q[k]=(Q[k]||Promise.resolve()).then(()=>db.doc('zapis/'+k).set({v:S[k]})).then(()=>say('Uloženo.'),()=>say('Uložení se nepovedlo, hodnota zůstává v tomto prohlížeči.'))},600)}
-function say(t){$('save').textContent=t;$('cop').textContent=t}
+function say(t){$('cop').textContent=t}
 const num=s=>{s=String(s).replace(/[^\d]/g,'');return s?+s:null};
 const NOTE={g13:'39'+NB+'000'+NB+'Kč i s Neubuzí',g14:'v částce za Lovku',g18:'63'+NB+'000'+NB+'Kč za 3× Brno',g19:'v částce za Brno',g20:'v částce za Brno',g12:'bez honoráře',g4:'není na účtu',g25:'20'+NB+'000'+NB+'Kč, čeká na platbu'};
 const fee=g=>g[0] in S?S[g[0]]:(g[6]??null);
