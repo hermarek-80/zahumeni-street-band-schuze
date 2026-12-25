@@ -168,11 +168,12 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .dec textarea{display:block;width:100%;min-height:74px;margin-top:10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 12px;resize:vertical;font-size:17px}
 .dec label p{margin-top:4px}
 @media(max-width:760px){.dec{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--gold);border-radius:8px;background:var(--gold);color:#111;font-weight:600;text-decoration:none}
 </style>
 <section id="rozhodnuti">
 <h2>Na čem se dnes potřebujeme domluvit</h2>
 <div class="dec" id="dec"></div>
-<div class="row"><button id="copy">Zkopírovat zápis</button><span class="small soft" id="cop" role="status"></span></div>
+<div class="row"><a class="btn" id="mail" href="mailto:">Poslat zápis mailem</a><button id="file">Stáhnout jako soubor</button><button id="copy">Zkopírovat zápis</button><span class="small soft" id="cop" role="status"></span></div>
 </section>
 
 <style>
@@ -245,7 +246,15 @@ const D=[['d1','Nový web kapely','Kdo dodá texty a nahrávky, souhlas se jmén
 $('dec').innerHTML=D.map(([k,h,p])=>`<label for="${k}"><h3>${h}</h3><p class="soft">${p}</p><textarea id="${k}" placeholder="Na čem jsme se domluvili"></textarea></label>`).join('');
 function notes(){for(const[k]of D)if(document.activeElement!==$(k))$(k).value=S[k]||''}
 $('dec').oninput=e=>put(e.target.id,e.target.value);
-$('copy').onclick=()=>{const t='Zápis z výroční schůze ZSB, 26. 12. 2026\n\n'+D.map(([k,h])=>h+'\n'+(S[k]||'–')).join('\n\n');navigator.clipboard.writeText(t).then(()=>say('Zápis je ve schránce.'),()=>say('Kopírování prohlížeč nepovolil.'))};
+const SUBJ='Zápis z výroční schůze ZSB, 26. 12. 2026',zapis=()=>SUBJ+'\n\n'+D.map(([k,h])=>h+'\n'+(S[k]||'–')).join('\n\n')+'\n';
+const clip=()=>navigator.clipboard?.writeText(zapis())??Promise.reject();
+$('copy').onclick=()=>clip().then(()=>say('Zápis je ve schránce.'),()=>say('Kopírování prohlížeč nepovolil.'));
+// mail: text jde zároveň do schránky, kdyby se poštovní program neotevřel
+$('mail').onclick=()=>{$('mail').href='mailto:?subject='+encodeURIComponent(SUBJ)+'&body='+encodeURIComponent(zapis().split('\n').slice(2).join('\r\n'));clip().then(()=>say('Otevírám mail. Když se neotevře, zápis je i ve schránce, stačí ho do mailu vložit.'),()=>say('Otevírám mail.'))};
+let dl=null;(async()=>{try{dl=await window.claude?.use?.('downloads')||null}catch{}})();
+$('file').onclick=async()=>{const n='Zapis-vyrocni-schuze-ZSB-2026.txt',b=new Blob(['\ufeff'+zapis().replace(/\n/g,'\r\n')],{type:'text/plain;charset=utf-8'});
+ try{if(dl)await dl.save({filename:n,data:b});else if(window.claude)throw 0;else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}say('Soubor '+n+' se ukládá, obvykle do složky Stažené.')}
+ catch{say('Soubor se nepodařilo uložit. Použijte tlačítko Zkopírovat zápis.')}};
 
 const sec=[...document.querySelectorAll('section')];let cur=0;
 const go=i=>sec[Math.max(0,Math.min(sec.length-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
