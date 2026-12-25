@@ -11,7 +11,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 Raleway,"Century Gothic",Arial,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
 h1,h2,h3,.n{line-height:1.15;font-weight:800;margin:0;text-wrap:balance}
 h1,h2{text-transform:uppercase;letter-spacing:.07em}h2{font-size:clamp(25px,3.1vw,42px);text-align:center}h1::after,h2::after{content:"";display:block;width:54px;height:6px;background:var(--gold);margin-top:.55em}h2::after{margin-inline:auto}h3{font-size:22px}p{margin:0;max-width:62ch}
-section{min-height:100svh;padding:clamp(40px,6vh,84px) max(5vw,16px) 90px;display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,3.6vh,42px)}
+section{padding:clamp(56px,9vh,110px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,3.6vh,42px)}
 section>*{width:100%;max-width:1240px;margin-inline:auto}
 .dark{background:var(--black);color:#fff;--ink:#fff;--soft:#c4c4c4;--line:#3d3d3d;--red:#dcb969}
 .soft{color:var(--soft)}.small{font-size:15px}
@@ -94,20 +94,43 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 </section>
 
 <style>
-#galerie{padding-inline:0;padding-bottom:0;gap:clamp(20px,3.4vh,36px)}#galerie>*{max-width:none}
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(170px,26svh);gap:5px;flex:1}
-.gal button{border:0;border-radius:0;padding:0;overflow:hidden;min-height:0;cursor:zoom-in}
-.gal img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform .5s}
-.gal button:hover img{transform:scale(1.05)}.gal button:focus-visible{outline-offset:-4px}
-.gal button:nth-child(1){grid-area:span 2/span 2}.gal button:nth-child(1) img{object-position:50% 92%}.gal button:nth-child(2){grid-row:span 2}
-@media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:44vw}}
+#galerie{padding-inline:0;gap:clamp(20px,3.4vh,36px)}#galerie>*{max-width:none}
+.gal{display:flex;flex-wrap:wrap;gap:6px}
+.gal button{flex:var(--a) 1 calc(var(--a)*300px);aspect-ratio:var(--a);border:0;border-radius:0;padding:0;overflow:hidden;min-height:0;cursor:zoom-in}
+.gal button:first-child{flex-basis:100%}
+.gal img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal button:hover img{transform:scale(1.04)}.gal button:focus-visible{outline-offset:-4px}
+.more{text-align:center;padding:4px 16px 0;margin-inline:auto}
+@media(max-width:760px){.gal button{flex-basis:calc(var(--a)*170px)}}
 #big{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0c0c0c;color:#fff}
 #big[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}#big img{width:100%;height:100%;object-fit:contain}
 #big .row{justify-content:center;padding:12px 16px}#big p{flex:0 1 560px;text-align:center}#big button{border-color:#6b6b6b}
 </style>
 <section id="galerie" class="dark">
 <h2>Rok 2026 ve fotkách</h2>
-<div class="gal" id="gal"><button type="button" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="opona.jpg" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading="lazy"></button><button type="button" aria-label="Zvětšit: Zákulisí turné, Sono centrum Brno"><img src="foyer.jpg" alt="Zákulisí turné, Sono centrum Brno" loading="lazy"></button><button type="button" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="david.jpg" alt="Letní koncert na Lovce, 31. července" loading="lazy"></button><button type="button" aria-label="Zvětšit: Poděkování na konci koncertu na Lovce"><img src="kytka.jpg" alt="Poděkování na konci koncertu na Lovce" loading="lazy"></button><button type="button" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="fedo.jpg" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna" loading="lazy"></button><button type="button" aria-label="Zvětšit: Festival Zlín žije, Pod Kaštany"><img src="zivy.jpg" alt="Festival Zlín žije, Pod Kaštany" loading="lazy"></button><button type="button" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="klavir.jpg" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna" loading="lazy"></button><button type="button" aria-label="Zvětšit: Celá parta v brněnském Sono centru"><img src="sono.jpg" alt="Celá parta v brněnském Sono centru" loading="lazy"></button></div>
+<div class="gal" id="gal">
+<button type="button" style="--a:2.030" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="parta.jpg" width="2000" height="985" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna"></button>
+<button type="button" style="--a:0.784" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="megafon.jpg" width="1000" height="1275" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
+<button type="button" style="--a:1.501" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="kapela.jpg" width="1400" height="933" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
+<button type="button" style="--a:0.952" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="harmonika.jpg" width="900" height="945" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
+<button type="button" style="--a:1.502" aria-label="Zvětšit: Festival Zlín žije, Pod Kaštany"><img src="banjo.jpg" width="1400" height="932" alt="Festival Zlín žije, Pod Kaštany" loading=lazy></button>
+<button type="button" style="--a:0.855" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="trumpeta.jpg" width="900" height="1053" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
+<button type="button" style="--a:1.501" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="zpevak.jpg" width="1400" height="933" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
+<button type="button" style="--a:1.014" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="opona.jpg" width="1500" height="1479" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
+<button type="button" style="--a:1.502" aria-label="Zvětšit: Festival Zlín žije, Pod Kaštany"><img src="david2.jpg" width="1400" height="932" alt="Festival Zlín žije, Pod Kaštany" loading=lazy></button>
+<button type="button" style="--a:0.926" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="suzafon2.jpg" width="900" height="972" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
+<button type="button" style="--a:1.501" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="host.jpg" width="1400" height="933" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
+<button type="button" style="--a:2.057" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="fedo.jpg" width="1600" height="778" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna" loading=lazy></button>
+<button type="button" style="--a:0.952" aria-label="Zvětšit: Zákulisí turné, Sono centrum Brno"><img src="foyer.jpg" width="1300" height="1365" alt="Zákulisí turné, Sono centrum Brno" loading=lazy></button>
+<button type="button" style="--a:1.501" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="moderator.jpg" width="1400" height="933" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
+<button type="button" style="--a:0.813" aria-label="Zvětšit: Turné s Kristiánem Šebkem, Sono centrum Brno"><img src="bubenik.jpg" width="900" height="1107" alt="Turné s Kristiánem Šebkem, Sono centrum Brno" loading=lazy></button>
+<button type="button" style="--a:1.501" aria-label="Zvětšit: Poděkování na konci koncertu na Lovce"><img src="kytka.jpg" width="1400" height="933" alt="Poděkování na konci koncertu na Lovce" loading=lazy></button>
+<button type="button" style="--a:1.503" aria-label="Zvětšit: Festival Zlín žije, Pod Kaštany"><img src="zivy.jpg" width="1500" height="998" alt="Festival Zlín žije, Pod Kaštany" loading=lazy></button>
+<button type="button" style="--a:1.502" aria-label="Zvětšit: Festival FEDO, park Komenského ve Zlíně, 29. srpna"><img src="klavir.jpg" width="1200" height="799" alt="Festival FEDO, park Komenského ve Zlíně, 29. srpna" loading=lazy></button>
+<button type="button" style="--a:1.500" aria-label="Zvětšit: Letní koncert na Lovce, 31. července"><img src="david.jpg" width="1600" height="1067" alt="Letní koncert na Lovce, 31. července" loading=lazy></button>
+<button type="button" style="--a:2.580" aria-label="Zvětšit: Celá parta v brněnském Sono centru"><img src="sono.jpg" width="1638" height="635" alt="Celá parta v brněnském Sono centru" loading=lazy></button>
+</div>
+<p class="more"><a class="btn" href="https://drive.google.com/drive/folders/1tt3vbTd5cUHd2hqiKr2hhnVX7rE5Vuu0?usp=sharing" target="_blank" rel="noopener">Další fotky na Google Disku</a></p>
 </section>
 <dialog id="big" aria-label="Fotka v plné velikosti"><img alt=""><div class="row"><button type="button" data-d="-1" aria-label="Předchozí fotka">←</button><p></p><button type="button" data-d="1" aria-label="Další fotka">→</button><button type="button" data-d="0">Zavřít</button></div></dialog>
 
@@ -138,6 +161,34 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <section id="vydaje">
 <h2>Přehled příjmů a výdajů</h2>
 <table id="out"><thead><tr><th>Podle data platby</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody></tbody></table>
+</section>
+
+<style>
+#clenove{background:light-dark(#f3f3f3,#1f1f1f)}
+#clenove table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.4}#clenove th,#clenove td{padding:4px 0 4px 14px;text-align:right;border-top:1px solid light-dark(#d4d4d4,#414141);white-space:nowrap}
+#clenove th:first-child,#clenove td:first-child{text-align:left;padding-left:0;white-space:normal}#clenove thead th{border:0}#clenove .y{font-weight:700}
+#clenove .g th{padding-top:12px;color:var(--red);border:0}#clenove .t td{border-top:3px solid var(--ink);font-weight:700}
+@media(max-width:600px){#clenove table{font-size:14px}#clenove th,#clenove td{padding-left:8px}}
+</style>
+<section id="clenove">
+<h2>Honoráře členů a záskoků 2026</h2>
+<table><thead><tr><th>Členové</th><th>Honoráře</th><th>Cestovné</th><th>Celkem</th></tr></thead><tbody>
+<tr><td>David Dominik</td><td>33 700</td><td>5 450</td><td class="y">39 150</td></tr>
+<tr><td>Štěpán Dominik</td><td>33 700</td><td>3 455</td><td class="y">37 155</td></tr>
+<tr><td>Marek Herman ml.</td><td>33 500</td><td>2 000</td><td class="y">35 500</td></tr>
+<tr><td>Tomáš Kozmík</td><td>32 000</td><td>–</td><td class="y">32 000</td></tr>
+<tr><td>Jaroslav Chlud</td><td>31 500</td><td>–</td><td class="y">31 500</td></tr>
+<tr><td>Martin Cuřín</td><td>29 500</td><td>7 600</td><td class="y">37 100</td></tr>
+<tr><td>Kryštof Březík</td><td>27 700</td><td>6 000</td><td class="y">33 700</td></tr>
+<tr><td>Jaroslav Derka</td><td>20 000</td><td>–</td><td class="y">20 000</td></tr>
+<tr class="g"><th colspan="4">Záskoky</th></tr>
+<tr><td>Stanislav Holba, turné s Kristiánem Šebkem 10 000 Kč a SDOM 3 000 Kč</td><td>13 000</td><td>–</td><td class="y">13 000</td></tr>
+<tr><td>Václav Březík, Čiperova vila, Slušovice, Zlín žije a Neubuz</td><td>6 000</td><td>–</td><td class="y">6 000</td></tr>
+<tr><td>Tomáš Gerych, SDOM</td><td>3 000</td><td>–</td><td class="y">3 000</td></tr>
+<tr><td>Přemysl Kozmík, Hvozdná</td><td>1 500</td><td>–</td><td class="y">1 500</td></tr>
+<tr><td>Společná cesta do Brna a parkovné</td><td>–</td><td>1 000</td><td class="y">1 000</td></tr>
+<tr class="t"><td>Celkem</td><td>265 100</td><td>25 505</td><td class="y">290 605</td></tr>
+</tbody></table>
 </section>
 
 <style>
@@ -173,12 +224,6 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 <div class="dec" id="dec"></div>
 <div class="row"><a class="btn" id="mail" href="mailto:">Poslat zápis mailem</a><button id="file">Stáhnout jako soubor</button><button id="copy">Zkopírovat zápis</button><span class="small soft" id="cop" role="status"></span></div>
 </section>
-
-<style>
-nav{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:14px;display:flex;gap:6px;align-items:center;background:#0c0c0c;color:#fff;border:1px solid #6b6b6b;border-radius:10px;padding:5px;z-index:5;font-size:15px}
-nav button{border:0;padding:0 14px;min-width:44px}nav button:hover{background:#ffffff26}nav span{min-width:44px;text-align:center}
-</style>
-<nav aria-label="Ovládání prezentace"><button id="prev" aria-label="Předchozí část">←</button><span id="pos">1 / 10</span><button id="nxt" aria-label="Další část">→</button><button id="full">Celá obrazovka</button></nav>
 
 <script>
 {
@@ -254,12 +299,8 @@ $('file').onclick=async()=>{const n='Zapis-vyrocni-schuze-ZSB-2026.txt',b=new Bl
  try{if(dl)await dl.save({filename:n,data:b});else if(window.claude)throw 0;else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}say('Soubor '+n+' se ukládá, obvykle do složky Stažené.')}
  catch{say('Soubor se nepodařilo uložit. Použijte tlačítko Zkopírovat zápis.')}};
 
-const sec=[...document.querySelectorAll('section')];let cur=0;
-const go=i=>sec[Math.max(0,Math.min(sec.length-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-function where(){cur=0;sec.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)cur=i});$('pos').textContent=cur+1+' / '+sec.length}
-addEventListener('scroll',where,{passive:true});$('prev').onclick=()=>go(cur-1);$('nxt').onclick=()=>go(cur+1);
-addEventListener('keydown',e=>{if($('big').open){const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();show(ph+d)}return}if(/INPUT|TEXTAREA/.test(e.target.nodeName)&&e.target.type!='checkbox')return;const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(cur+d)}});
-$('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch?.(()=>{})};
+addEventListener('keydown',e=>{if($('big').open){const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();show(ph+d)}}});
+
 
 // galerie
 const pics=[...$('gal').querySelectorAll('img')];let ph=0;
@@ -271,7 +312,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new Intersec
  for(const n of t.querySelectorAll('.figs .n')){const z=+n.textContent,a=performance.now();const f=x=>{const p=Math.min(1,Math.max(0,(x-a)/1100));n.textContent=Math.round(z*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}},{threshold:.2});['cisla','koncerty','penize'].forEach(i=>io.observe($(i)))}
 
 const all=()=>{const a=document.activeElement;if(!(editing&&a?.dataset?.k))money();tasks();notes()};
-gigs();all();fix(document.body);where();
+gigs();all();fix(document.body);
 (async()=>{try{db=await window.claude?.use?.('db')||null;if(!db)return;
  db.collection('zapis').onSnapshot(s=>{for(const d of s.docs)if(!(d.id in T))S[d.id]=d.data().v;all()},()=>say('Uložené hodnoty se nepodařilo načíst.'))}catch{db=null}})();
 }
