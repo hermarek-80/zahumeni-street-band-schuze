@@ -105,7 +105,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 @media(max-width:760px){.fees{columns:1}.fees .li>*{text-wrap:balance}}
 </style>
 <section id="penize">
-<div class="row"><h2 id="mh">Hospodaření</h2><button id="edit" aria-pressed="false">Upravit částky</button></div>
+<div class="row"><h2 id="mh">Hospodaření</h2></div>
 <div class="mon3" id="inc"></div>
 <h3>Honoráře za jednotlivá vystoupení 2026</h3><p class="small soft" id="feeinfo"></p><div class="fees" id="fees"></div>
 </section>
@@ -174,7 +174,55 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 </section>
 
 <style>
-#site{position:relative;background:light-dark(#f3f3f3,#1f1f1f)}.nets .nd{min-height:3.2em;margin:0 0 18px}
+.body{columns:2;column-gap:64px}.body div{break-inside:avoid;padding-bottom:30px}
+.body h3{border-top:2px solid var(--gold);padding-top:14px}
+.body ul{list-style:none;margin:8px 0 0;padding:0}.body>div>ul>li{padding:9px 0;border-top:1px solid var(--line);line-height:1.45}.body>div>ul>li:first-child{border:0}
+.body li li{padding:3px 0 3px 20px;position:relative}.body li li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;background:var(--gold)}
+#rozhodnuti{background:light-dark(#f3f3f3,#1f1f1f)}
+@media(max-width:760px){.body{columns:1}}
+</style>
+<section id="rozhodnuti">
+<h2>Projednané body a úkoly na rok 2027</h2>
+<div class="body">
+<div><h3>Noty a zkoušení</h3><ul>
+<li><b>Digitalizace notového archivu, priorita.</b> David vyexportuje noty pro všechny nástroje, Martin je uloží na Google Disk.</li>
+<li>Individuální trénink je nutný, ideálně 3×&nbsp;týdně 30&nbsp;minut.</li>
+<li>Aktivní zpětná vazba na zkouškách i&nbsp;po&nbsp;koncertech.</li>
+<li>Klavír: v Šopě Staňa Holba, ples zatím otevřený. Začít dělat zkoušky kvůli Františkovi, aby se zaučil.</li>
+</ul></div>
+<div><h3>Odměny a honoráře</h3><ul>
+<li>Schválena odměna pro manažera za rok 2026: <b>10 000 Kč</b>. V následujících letech podle dojednaných kšeftů.</li>
+<li>Odměna pro Davida za napsání 6&nbsp;skladeb.</li>
+<li>Honorář <b>25–30 tisíc</b>, i individuálně podle typu akce.</li>
+</ul></div>
+<div><h3>Vybavení a zkušebna</h3><ul>
+<li>Aplikace pro kapelu od Martina: demoverze k testování, případně lze využít hotové řešení Bandomat.</li>
+<li>Co dokoupit: Martin sepíše, co chybí ve&nbsp;vybavení.</li>
+<li>Pořídit obaly na stojany.</li>
+<li>Nájem za zkušebnu <b>5 000 Kč ročně</b>. Doplatíme rok 2026 a pak platíme vždy v prosinci.</li>
+</ul></div>
+<div><h3>Kde chceme hrát</h3><ul>
+<li>Aktivně nabízet naše vystoupení pořadatelům:<ul><li>Dny Zlínského kraje</li><li>Honza Holcman – Agentura Velryba, Trnkobraní, Regata</li><li>Slovácké léto</li><li>Slavnosti vína Uherské Hradiště</li><li>Valašské záření Vsetín</li></ul></li>
+<li>Podívat se, jaké jsou jazzové festivaly v Česku a okolí.</li>
+</ul></div>
+<div><h3>Koncert v Zelenáčově Šopě</h3><ul>
+<li>Délka 2 hodiny.</li>
+<li>Playlist podle Lovky? K tomu hosté.</li>
+</ul></div>
+<div><h3>Sociální sítě</h3><ul>
+<li>Představení členů, každý měsíc.</li>
+<li>Zaměstnání a záliby členů.</li>
+<li>Rekapitulace roku 2026.</li>
+</ul></div>
+<div><h3>Oblečení a merch</h3><ul>
+<li>Stylové oblečení.</li>
+<li>Černé tričko s logem, černá mikina s kapucí.</li>
+</ul></div>
+</div>
+</section>
+
+<style>
+#site{position:relative}.nets .nd{min-height:3.2em;margin:0 0 18px}
 .nets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}.nets .btn{justify-content:center}
 .nets h3{font-size:26px}.figs3{display:flex;flex-wrap:wrap;gap:12px 32px;margin:14px 0 22px}.figs3 b{display:block;font-size:34px;line-height:1.15;font-weight:800}
 .who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px;margin:6px 0 26px}.who dt,.who dd{margin:0;padding:8px 0;border-top:1px solid var(--line)}.who dt{font-weight:700}
@@ -301,18 +349,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 </section>
 
 <style>
-.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px}
-.dec textarea{display:block;width:100%;min-height:74px;margin-top:10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 12px;resize:vertical;font-size:17px}
-.dec label p{margin-top:4px}.dec label:last-child:nth-child(odd){grid-column:1/-1}@media(max-width:600px){#rozhodnuti>.row{flex-direction:column;align-items:stretch}#rozhodnuti .btn{justify-content:center}#mh+button{align-self:center}}
-@media(max-width:760px){.dec{grid-template-columns:1fr}}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--gold);border-radius:8px;background:var(--gold);color:#111;font-weight:600;text-decoration:none}
 </style>
-<section id="rozhodnuti">
-<h2>Na čem se dnes potřebujeme domluvit</h2>
-<div class="dec" id="dec"></div>
-<div class="row"><a class="btn" id="mail" href="mailto:">Poslat zápis mailem</a><button id="file">Stáhnout jako soubor</button><button id="copy">Zkopírovat zápis</button><span class="small soft" id="cop" role="status"></span></div>
-</section>
-
 <script>
 {
 const $=i=>document.getElementById(i),NB='\u00a0',kc=n=>Math.round(n).toLocaleString('cs-CZ').replace(/\s/g,NB)+NB+'Kč';
@@ -329,16 +367,8 @@ const M=['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','l
 $('mon').innerHTML=M.map((m,i)=>{const n=G.filter(g=>g[1]==i+1).length;return `<div><b>${n||''}</b><i style="height:${n*11}px"></i>${m}</div>`}).join('');
 $('gigs').innerHTML=G.map(g=>`<div class="gig"><b>${g[2]}. ${g[1]}.</b><span>${g[3]}<span>${g[4]}</span></span></div>`).join('');
 
-// uložené hodnoty: databáze stránky, záloha v prohlížeči
-const KEY='zsb-schuze-2026';let S={},db=null,editing=false;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
-const T={},Q={};
-function put(k,v){S[k]=v;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
- clearTimeout(T[k]);T[k]=setTimeout(()=>{delete T[k];if(!db)return say('Uloženo jen v tomto prohlížeči.');Q[k]=(Q[k]||Promise.resolve()).then(()=>db.doc('zapis/'+k).set({v:S[k]})).then(()=>say('Uloženo.'),()=>say('Uložení se nepovedlo, hodnota zůstává v tomto prohlížeči.'))},600)}
-function say(t){$('cop').textContent=t}
-const num=s=>{s=String(s).replace(/[^\d]/g,'');return s?+s:null};
 const NOTE={g13:'39'+NB+'000'+NB+'Kč i s Neubuzí',g14:'v částce za Lovku',g18:'63'+NB+'000'+NB+'Kč za'+NB+'3×'+NB+'Brno',g19:'v částce za Brno',g20:'v částce za Brno',g12:'bez honoráře',g4:'není na účtu',g25:'20'+NB+'000'+NB+'Kč, čeká na platbu'};
-const fee=g=>g[0] in S?S[g[0]]:(g[6]??null);
-const cell=(k,v,l)=>editing?`<input id="i-${k}" data-k="${k}" inputmode="numeric" aria-label="${l}" placeholder="Kč" value="${v??''}">`:`<span>${v==null?'doplnit':kc(v)}</span>`;
+const fee=g=>g[6]??null;
 function totals(){
  const inc=G.reduce((s,g)=>s+(fee(g)||0),0),miss=G.filter(g=>fee(g)==null).length,_=0;
  const max=Math.max(inc,177500);
@@ -349,30 +379,14 @@ function totals(){
 }
 const feeName=g=>g[5]=='t'?'Kristián Šebek '+g[4].split(',')[0]:g[3];
 function money(){
- $('fees').innerHTML=G.map(g=>`<div class="li"><span>${g[2]}. ${g[1]}. ${feeName(g)}</span>${!editing&&NOTE[g[0]]&&!(g[0] in S)?`<span>${NOTE[g[0]]}</span>`:cell(g[0],fee(g),'Honorář '+feeName(g))}</div>`).join('');
+ $('fees').innerHTML=G.map(g=>`<div class="li"><span>${g[2]}. ${g[1]}. ${feeName(g)}</span><span>${NOTE[g[0]]||kc(fee(g))}</span></div>`).join('');
  totals();
 }
 const V=[['Příjmy na účet',110400,166500,387000,'y'],['Příjmy na cestě',14000,0,20000,'y'],['Honoráře členům',71300,80900,241600],['Záskoky a hosté',2000,5000,26500],['Cestovné',700,5250,25505],['Útrata kapely (vstupné, restaurace)',2740,11930,28133],['Ozvučení',12800,8000,18500],['Technika a nástroje',0,44573,11107],['Nahrávání + mastering alba',0,16500,0],['Web a propagace',4851,2716,2294],['Odměna pro manažera',0,3000,0],['Daň a odvody',0,0,6720],['Výdaje celkem',98730,182789,391859,'t'],['Zůstatek celkem',37701,21412,56553,'t']];
 $('out').tBodies[0].innerHTML=V.map(([l,a,b,c,k])=>`<tr class="${k||''}"><td>${l}</td>${[a,b,c].map(n=>`<td>${n?n.toLocaleString('cs-CZ').replace(/\s/g,NB):'–'}</td>`).join('')}</tr>`).join('');
-$('edit').onclick=()=>{editing=!editing;$('edit').setAttribute('aria-pressed',editing);$('edit').textContent=editing?'Hotovo':'Upravit částky';money()};
-$('penize').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){put(k,num(e.target.value));totals()}});
 
 
 $('next').innerHTML=[['16. 1.','15. Farní ples','Slušovice, Nová Sokolovna'],['28. 1.','Koncert v Zelenáčově Šopě','Zlín'],['12.–14. 2.','Záhumení Band Camp','společný víkend'],['28. 3.','Koncert v hotelu Ogar','Pozlovice'],['8. 5.','Otevírání pramenů','Luhačovice'],['5. 6.','Šumný Šumperk','Šumperk'],['8. 8.','Hospůdka Na Moštárně','Neubuz'],['5. 9.','Kloboukový den','Luhačovice']].map(([d,a,m])=>`<div><b class="n">${d}</b>${a}<span>${m}</span></div>`).join('');
-
-const D=[['d1','Nový web kapely','Co bychom na web přidali.'],['d2','Ceník na rok 2027','Teď platí 15, 17 a 20 tisíc za jednu až tři hodiny, ozvučení 5 tisíc navíc.'],['d3','Sociální sítě','Kdo bude mít Instagram na starosti a jak často budeme přidávat.'],['d4','Repertoár a band camp','Nové skladby, setlisty a program únorového víkendu.'],['d5','Trička a oblečení','Případně nějaký další merch.'],['d7','Koncert v Zelenáčově Šopě','Scénář, délka, hosté.'],['d8','Na jakých akcích bychom mohli účinkovat','Jaké pořadatele oslovit.'],['d6','Další body','Cokoli od členů kapely.']];
-$('dec').innerHTML=D.map(([k,h,p])=>`<label for="${k}"><h3>${h}</h3><p class="soft">${p}</p><textarea id="${k}" placeholder="Na čem jsme se domluvili"></textarea></label>`).join('');
-function notes(){for(const[k]of D)if(document.activeElement!==$(k))$(k).value=S[k]||''}
-$('dec').oninput=e=>put(e.target.id,e.target.value);
-const SUBJ='Zápis z výroční schůze ZSB, 26. 12. 2026',zapis=()=>SUBJ+'\n\n'+D.map(([k,h])=>h+'\n'+(S[k]||'–')).join('\n\n')+'\n';
-const clip=()=>navigator.clipboard?.writeText(zapis())??Promise.reject();
-$('copy').onclick=()=>clip().then(()=>say('Zápis je ve schránce.'),()=>say('Kopírování prohlížeč nepovolil.'));
-// mail: text jde zároveň do schránky, kdyby se poštovní program neotevřel
-$('mail').onclick=()=>{$('mail').href='mailto:?subject='+encodeURIComponent(SUBJ)+'&body='+encodeURIComponent(zapis().split('\n').slice(2).join('\r\n'));clip().then(()=>say('Otevírám mail. Když se neotevře, zápis je i ve schránce, stačí ho do mailu vložit.'),()=>say('Otevírám mail.'))};
-let dl=null;(async()=>{try{dl=await window.claude?.use?.('downloads')||null}catch{}})();
-$('file').onclick=async()=>{const n='Zapis-vyrocni-schuze-ZSB-2026.txt',b=new Blob(['\ufeff'+zapis().replace(/\n/g,'\r\n')],{type:'text/plain;charset=utf-8'});
- try{if(dl)await dl.save({filename:n,data:b});else if(window.claude)throw 0;else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}say('Soubor '+n+' se ukládá, obvykle do složky Stažené.')}
- catch{say('Soubor se nepodařilo uložit. Použijte tlačítko Zkopírovat zápis.')}};
 
 addEventListener('keydown',e=>{if($('big').open){const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();show(ph+d)}}});
 
@@ -386,9 +400,6 @@ $('big').onclick=e=>{const d=e.target.dataset?.d;if(d==='0'||e.target.nodeName==
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>{for(const{isIntersecting:v,target:t}of es)if(v){io.unobserve(t);t.classList.add('grow');setTimeout(()=>t.classList.remove('grow'),1700);
  for(const n of t.querySelectorAll('.figs .n')){const z=+n.textContent,a=performance.now();const f=x=>{const p=Math.min(1,Math.max(0,(x-a)/1100));n.textContent=Math.round(z*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}},{threshold:.2});['cisla','koncerty','penize'].forEach(i=>io.observe($(i)))}
 
-const all=()=>{const a=document.activeElement;if(!(editing&&a?.dataset?.k))money();notes()};
-all();fix(document.body);
-(async()=>{try{db=await window.claude?.use?.('db')||null;if(!db)return;
- db.collection('zapis').onSnapshot(s=>{for(const d of s.docs)if(!(d.id in T))S[d.id]=d.data().v;all()},()=>say('Uložené hodnoty se nepodařilo načíst.'))}catch{db=null}})();
+money();fix(document.body);
 }
 </script></body></html>
